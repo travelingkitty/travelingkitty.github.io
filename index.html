@@ -121,7 +121,7 @@ body[data-v="1"] .intro{top:49%}
 [hidden]{display:none!important}
 body.inside .intro,body.inside .bar .group:first-child,body.inside #skipstar,body.inside #hint{display:none}
 body.inside .bar{left:3.6%;right:auto;bottom:3%}
-body.inside #top:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b2f3566,transparent 60%),linear-gradient(0deg,#031c29bf,transparent 23%)}
+body[data-page="studio"] #top:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b2f3566,transparent 60%),linear-gradient(0deg,#031c29bf,transparent 23%)}
 main{position:absolute;inset:84px 4% 6%;width:auto;margin:0;display:flex;align-items:center;justify-content:flex-end;pointer-events:none;z-index:4}
 section{pointer-events:auto;padding:clamp(18px,2.3vw,34px);width:min(63%,760px);max-height:100%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#fff3d9;color:var(--night);border-radius:4px;box-shadow:0 18px 52px #041d2844,0 4px #e0c496;position:relative}
 section h2{font-size:clamp(38px,4.8vw,80px);margin:10px 0 20px}
@@ -135,7 +135,7 @@ section .tag{padding-right:34px;letter-spacing:.09em}
 #filmEmpty{margin:auto;width:min(76vw,330px);display:block;aspect-ratio:.8;position:relative;transform:rotate(-4deg)}
 #film .profile{display:inline-block;margin-top:23px;text-decoration:underline;text-underline-offset:5px;font-size:15px}
 #lightbox img:only-child{max-width:96%;height:auto}
-body[data-page="film"] #top>canvas{filter:brightness(.66)}
+
 @media(max-width:760px){
 body{--rim:4px}
 .bar,body.inside .bar{bottom:calc(68px + env(safe-area-inset-bottom))}body.inside .bar{top:12px;bottom:auto;left:45%;z-index:9}
@@ -185,7 +185,7 @@ html,body{height:100%;overflow:clip}
 body[data-v="0"] #top .intro p,body[data-v="0"] #top #caption{text-shadow:0 1px 2px #062531,0 0 4px #062531,0 0 9px #062531}
 
 /* Lake log — the binding, page edges and ruling stay put as the entries scroll. */
-body[data-page="log"] #top:before{background:linear-gradient(0deg,#061e2eaa,transparent 20%)}
+
 #log{
   --gutter:36px;--edge:24px;--rail:150px;--inset:18px;
   --rule:#65858580;--label:#304b4f;--stamp:#234c50;
@@ -375,11 +375,11 @@ body[data-page="games"] main{inset:84px 3.3% 4%;justify-content:center}
 #gamehead p a:hover{color:#80401d}
 #top #games .closepage{
  position:absolute;right:25px;top:23px;width:136px;min-height:48px;gap:8px;
- color:var(--type);font:bold 15px/1 Arial,sans-serif;border:1px solid #567270;border-radius:4px;
+ background:var(--stock);color:var(--type);font:bold 15px/1 Arial,sans-serif;border:1px solid #567270;border-radius:4px;
  transition:background-color .16s ease
 }
 #games .closepage:before{content:"×";font:24px/1 Arial}
-#top #games .closepage:hover{background:#10343812}
+#top #games .closepage:hover{background:#eee4c9}
 #gameslist{display:grid;grid-template-columns:36% repeat(4,minmax(0,1fr));gap:var(--gutter);grid-auto-rows:1fr}
 .tile{
  display:flex;flex-direction:column;min-width:0;position:relative;
@@ -1404,20 +1404,6 @@ function poly(color,...a){c.fillStyle=color;c.beginPath();for(let i=0;i<a.length
 function oval(col,x,y,a,b=a,ang=0){c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,ang,0,PI*2);c.fill()}
 function grad(y,z,...colors){let g=c.createLinearGradient(0,y,0,z);colors.forEach((s,i)=>g.addColorStop(i/(colors.length-1),s));return g}
 function rect(col,x,y,a,b){c.fillStyle=col;c.fillRect(x,y,a,b)}
-function rock(x,y,s,lit){
- c.save();c.translate(x,y);c.scale(s,s*(.57+.4*rand()))
- oval('#102f35a0',0,0,58,9)
- poly('#15323b',-55,0,-46,-24,-20,-39,23,-35,52,-17,50,3,9,8)
- poly(lit?'#98664b':'#385557',-55,0,-46,-24,0,-16,9,8)
- poly(lit?'#cf8955':'#57716a',0,-16,23,-35,52,-17,9,8)
- poly(lit?'#ffda85':'#95a482',-46,-24,-20,-39,23,-35,0,-16)
- c.restore()
-}
-function tree(x,y,s,col){
- c.save();c.translate(x,y);c.scale(s,s);poly(col,-3,0,0,-130,4,0)
- for(let j=0;j<6;j++){let a=11+5*j,b=-137+18*j;poly(col,0,b,-a,b+39,-a*.3,b+33,0,b+39,a,b+35)}
- c.restore()
-}
 // Pratt Pier, seen from the water. The origin is the lamp, the deck is at 169.
 function prattLight(){
  const plum='#281c42',iron='#1a1834',rose='#be7297',rim='#ffbf91';
@@ -1524,25 +1510,9 @@ function prattLight(){
   bar(31-a,159-b,31+a,159+b,1.55,'#281538')
  }
 }
-// Frame the light in the exposed sky. Measure the paper only on entry or resize.
-let logSun;
-function frameLogSun(){
- const page=$('#log'), frame=page.offsetParent;
- if(matchMedia('(max-width:760px)').matches){
-  return {x:w*.32,y:frame.offsetTop+page.offsetTop-15,r:Math.min(36,w*.095)}
- }
- const x=(frame.offsetLeft+page.offsetLeft)/2;
- return {x,y:h*.48*.59,r:Math.min(w*.108,h*.155,x*.8)}
-}
 function sky(H,X){
  rect(grad(0,H,v?'#ebb078':'#427f83',v?'#ffd892':'#ffdc88','#ffe5a2'),0,0,w,H+50)
- if(route==='log'){
-  const {y,r}=logSun;
-  const glow=c.createRadialGradient(X,y,0,X,y,r*2.1);
-  glow.addColorStop(0,'#ffffed');glow.addColorStop(.47,'#fff3b9');
-  glow.addColorStop(.48,'#ffe897cc');glow.addColorStop(1,'#ffbc5d00');
-  rect(glow,0,0,w,H)
- }else oval('#fff3b9',X,H*.59,Math.min(w*.108,h*.155))
+ oval('#fff3b9',X,H*.59,Math.min(w*.108,h*.155))
  for(let i=0;i<33;i++){
  let x=rand()*w,y=H*(.12+rand()*.75),b=rand()*w*.15;
  poly(i%3?'#ffefb678':'#e998645e',x-b,y,x-b*.2,y-5,x,y-13,x+b*.3,y-8,x+b,y)}
@@ -1904,35 +1874,370 @@ function lanternLight(){
  rect(foot,0,imprint-fall,w,h);c.restore()
 }
 
-function deep(){
- rect(grad(0,h,'#6cdec3','#0b898c','#07415b','#04172c'),0,0,w,h)
- for(let j=0;j<12;j++){let x=w*rand(),b=w*rand()*.12;poly('#bdffcb29',x,0,x+b,0,x+b-h*.32,h,x-h*.4,h)}
- for(let i=0;i<360;i++){let x=rand()*w,y=rand()**2*h*.19,a=rand()*w*.1;poly('#efffa353',x,y,x+a,y+sin(i+t)*8,x+a*.45,y+rand()*13)}
- let g=c.createLinearGradient(0,0,w*.79,0);g.addColorStop(0,'#04162dd9');g.addColorStop(1,'#04203c00');rect(g,0,0,w,h)
- for(let i=0;i<72;i++){let x=w*rand(),y=(rand()*h-t*14%h+h)%h;oval('#daf7c075',x+sin(t+i)*5,y,rand()*2.2)}
- for(let i=0;i<28;i++){let x=w*(.78+(rand()-.5)*.42)+sin(t*.75+i)*11+(px-.5)*38,y=h*((m?.66:.5)+(rand()-.5)*(m?.22:.4))+sin(t+i)*13+(py-.5)*38,s=(i===27?2.2:.25+rand()*.7)*Math.min(w/900,1.4);
- c.save();c.translate(x,y);c.scale(s,s);c.rotate(-.17+sin(t+i)*.1)
- poly('#123449',-45,0,4,-17,35,0,0,13);poly(i===27?'#ff9551':'#95cba0',-45,0,-12,-15,4,-17,35,0);poly('#e9efae',-45,0,-9,-14,1,-10)
- poly('#104055',29,0,56,-16,52,0,56,16);oval('#05263d',-24,-4,2.8);c.restore()}
- for(let i=0;i<120;i++){let x=w*rand(),s=h*(.03+rand()*.28)*Math.abs(x/w-.5)*2;
- poly('#031c2a',x,h,x+sin(i+t*.5)*17,h-s*.6,x-20,h-s,x+21,h-s*.4,x+12,h)}
+// Compose in the uncovered margins. Offsets ignore the panel's entrance transform.
+let exposure;
+function frameExposure(){
+ const woods=route==='games',last=route==='film',dawn=route==='log',deep=route==='instagram';
+ const blue=!woods&&!last&&!dawn&&!deep;
+ const top=$('#top nav').offsetHeight+1;
+ const paper=$(woods?'#gamehead':'#'+route);
+ let left=0,ceiling=0;
+ for(let el=paper;el&&el.id!=='top';el=el.offsetParent){
+  left+=el.offsetLeft;ceiling+=el.offsetTop
+ }
+ const right=w-left-paper.offsetWidth;
+ const gap=Math.max(2,ceiling-top);
+ const panorama=dawn?left<156:deep?left<128:blue?Math.min(left,right)<90:woods;
+ const span=panorama||last?w:left;
+ const edge=gap<32&&panorama;
+ let height,x,tower,r,y,scale,crossing;
+ if(last){
+  // Wrap the sunset round the book. The lamp and its reflection run down
+  // the fore-edge, the white seam of the setting sun down the spine side.
+  height=Math.min(108,Math.max(12,left*1.36));
+  x=left*.48;tower=w-right*.48;
+  r=height*.19;
+  scale=Math.min(height*.76/164,Math.max(.034,right/106));
+  y=top+height
+  if(Math.min(left,right)<5){
+   // At the narrowest sizes even the side margins disappear.
+   height=gap*.72;x=w*.15;tower=w*.87;y=top+height;scale=height/270
+  }
+ }else if(edge){
+  // In very narrow reveals, only the lamp needs to clear the paper's top.
+  // Keep the steelwork, deck and falling gold in the right-hand margin.
+  height=Math.min(46,Math.max(gap*.8,Math.min(left,right)*1.86));
+  tower=w-right*.49;
+  scale=Math.min((height-2.5)/180,right/103);
+  x=woods?w*.24:blue?w*.18:deep?w*.23:left*.48;
+  r=Math.min(gap*.38,height*.26);
+  y=top+gap*.53
+ }else{
+  height=panorama?gap*.65:(h-top)*(dawn?.322:deep?.106:.51);
+  x=span*(dawn?.355:blue?.39:deep?.37:.28);
+  tower=blue&&!panorama?w-right*.49:span*(woods?.875:.805);
+  const limit=blue?Math.min(222,(panorama?span:right)*.8):woods?62:91;
+  scale=Math.min(height*.78,span*.178,limit)/169;
+  r=Math.min(height*(dawn?.215:woods?.39:.19),span*.125);
+  y=blue?top+height*.36:top+height-r*(woods?.61:1.12)
+ }
+ if(woods){
+  const lead=$('#gameslist .lead');
+  crossing=left+lead.offsetWidth*.565;
+  if(!edge)x=crossing-lead.offsetWidth*.14
+ }
+ const H=top+height;
+ return {top,H,x,y,tower,scale:Math.max(.025,scale),r,span,panorama,dawn,last,blue,woods,deep,crossing}
 }
-function creek(){
-let old=c;c=$('#creek').getContext('2d');c.canvas.width=1200;c.canvas.height=700;c.scale(2,2)
-rect('#ffdf87',0,0,600,350)
-for(let i=0;i<95;i++){let x=rand()*600;tree(x,150,.35+rand()*1.15,i%3?'#527348':'#96a34e')}
-rect(grad(149,350,'#74b693','#187676','#113f45'),0,149,600,201)
-for(let j=0;j<300;j++){let x=rand()*600,y=150+rand()*200;poly(j%4?'#b8da9744':'#ffe29777',x,y,x+rand()*75,y-3,x+19,y+2)}
-for(let x of [136,330,412])rect('#513a26',x,114,13,62)
-rect('#a53d22',122,66,299,68);poly('#542e24',333,66,379,29,425,66,425,134,333,134);rect('#152e2a',351,78,56,56)
-poly('#332f24',101,69,148,25,383,25,331,69);poly('#ffb54b',331,69,378,25,438,69,425,69,378,39,342,69)
-for(let i=0;i<6;i++)rect('#421f1d',130+i*34,84,24,21)
-rect('#4b311e',99,130,352,11)
-for(let i=0;i<65;i++){let x=i%2?rand()*145:600-rand()*155;rock(x,158+rand()*190,.6+rand(),i%3);if(i<20)tree(x,156,rand()*2,'#173f35')}
-for(let j=0;j<6;j++)rock(390-j*40+sin(j*2)*46,193+j*32,.58+j*.13,j%3)
-for(let x of [125,311,350,520])poly('#ffeb8655',x,0,x+34,0,x-86,350,x-120,350)
-c=old}
-let creekReady=false,creekSeed=seed
+
+// A loaded brush leaves a broad face, a fine edge and separated hairs.
+function drag(ink,edge,x,y,L,bow,width,rise){
+ strokeLake(ink,x,y,L,bow,width,rise);
+ for(let n=0;n<5;n++){
+  const dy=width*(rand()-.27),k=.86+rand()*.22;
+  strokeLake(edge,x,y+dy,L*k,bow+dy*.6,.28+rand()*.6,rise*k)
+ }
+}
+function lightFan(x,y,dx,dy,spread,strength){
+ c.save();c.translate(x,y);c.rotate(Math.atan2(dy,dx));
+ const length=Math.hypot(dx,dy);
+ for(let i=0;i<34;i++){
+  const angle=(rand()+rand()-1)*spread;
+  c.save();c.rotate(angle);
+  c.globalAlpha=strength*(.12+rand()*.7);
+  const g=c.createLinearGradient(0,0,length,0);
+  g.addColorStop(0,'#fff9cd');g.addColorStop(.36,'#ffe69d96');g.addColorStop(1,'#ffefbe00');
+  strokeLake(g,0,0,length,0,(i%4? .006:.079)*length*rand(),0);
+  c.restore()
+ }
+ c.restore()
+}
+function skyWash({x,y,H,top,span,r,blue,dawn,last,woods,deep}){
+ const height=H-top;
+ const inks=deep?['#0a3053','#146079','#3faca7','#89dfc3','#f5e7ae']:last?['#081b40','#203866','#765284','#cd6279','#ff9870']:
+  blue?['#071435','#103369','#265790','#736d9d','#e39a91']:
+  woods?['#225973','#72868b','#e58155','#ffc958','#fff5b0']:
+  ['#245578','#579ab2','#f09f8a','#ffba76','#ffdf97'];
+ rect(grad(top,H,...inks),0,0,w,H+1);
+ if(!blue&&!deep){
+  const breadth=woods?w*.45:last?w*.62:span*.96;
+  haze(x,H,breadth,height*1.18,[[0,'#fffad2'],[.24,'#ffb248ee'],[.52,'#ff794595'],[.8,'#fa747c41'],[1,'#f9686300']])
+ }
+ // Wind streaks pick up the colour of the narrow band below the clouds.
+ for(let j=0;j<(height<30?28:95);j++){
+  const a=rand()*w*1.4-.32*w,b=top+rand()*height,L=w*(.032+.31*rand());
+  const fall=(H-b)*.36*cos((a-x)/w*3+1.2);
+  const size=(.006+.065*rand()**2)*height;
+  drag(j%3?'#1e214d29':'#ffe0a339',j%3?'#b9d1ed26':'#fff3c735',a,b,L,-height*(.015+rand()*.066),size,fall)
+ }
+ if(last||blue){
+  for(let j=0;j<(height<30?11:m?32:108);j++){
+   const a=rand()*w,b=top+rand()**1.15*height*.67;
+   if(Math.abs(x-a)<r*1.3)continue;
+   if(j%14===1)spark(a,b,1.6+rand()*1.6,'#fff2d7db');
+   else oval('#fffaecb8',a,b,.28+rand()*.77)
+  }
+ }
+ if(blue){
+  const R=Math.min(r,span*.088);
+  haze(x,y,6*R,6*R,[[0,'#fffdd4cb'],[.32,'#9dc7ff6e'],[1,'#528bec00']]);
+  c.save();c.translate(x,y);c.rotate(-.57);
+  c.fillStyle='#ffefc1';c.beginPath();c.arc(0,0,R,0,PI);
+  c.bezierCurveTo(-R,R*.72,R,R*.72,R,0);c.fill();c.restore()
+ }else if(deep){
+  haze(x,y,span*.33,height,[[0,'#ffffe2'],[.29,'#c1ffe9b0'],[1,'#5fd9de00']]);
+  oval('#fffdec',x,y,r)
+ }else if(last){
+  // The disc has dropped below the lake. Only its flattened white edge remains.
+  haze(x,H,Math.max(span*.29,84),height*1.35,[[0,'#fffef3'],[.19,'#fff7b4'],[.42,'#ffbb56da'],[.7,'#fa653c72'],[1,'#ea617400']]);
+  haze(x,H,span*.24,height*.38,[[0,'#ffffff'],[.32,'#fffada'],[.74,'#ffbc6077'],[1,'#ff813400']])
+  // Catch the last light along the thin strip above the binding.
+  haze(x,top+height*.26,span*.63,height*.56,[[0,'#ffba67b0'],[.52,'#e068866e'],[1,'#c1487600']]);
+  for(let j=0;j<13;j++){
+   const f=j/13,a=w*(.05+rand()*.42);
+   strokeLake(j%4?'#ffedd442':'#ffd28285',a,top+height*(.24+f*.23),
+    w*(.28+rand()*.54),height*.025,.38+f*height*.017,-height*(.42-f*.29))
+  }
+  haze(x,H,Math.max(8,span*.047),height*.13,[[0,'#ffffff'],[.31,'#fffedf'],[1,'#fff5b900']])
+ }else{
+  haze(x,y,4.8*r,4.8*r,[[0,'#fffee4'],[.24,'#ffec80'],[.56,'#ff9a354d'],[1,'#ff863000']]);
+  if(woods){
+   lightFan(x,y,-w*.28,-height*1.3,.86,.47);
+   lightFan(x,y,w*.51,-height*1.35,.54,.56)
+  }
+  oval('#fff7a1',x,y,r*1.085);oval('#ffffec',x,y,r);
+  haze(x,y,r*1.7,r*1.7,[[0,'#fff'],[.52,'#fffddb85'],[1,'#fff3ab00']])
+ }
+ for(let i=0;i<(height<30?6:24);i++){
+  const a=rand()*w-w*.1;
+  strokeLake(i%4?'#ffd99b83':'#a44f645e',a,H-height*.23*rand(),w*(.03+rand()*.18),-.9,rand()*1.45,-rand()*2)
+ }
+}
+
+// Layers of pine boughs at the two bends of the creek.
+function creekBanks({x,y,H,top,tower,scale}){
+ const height=H-top;
+ for(const side of [-1,1]){
+  const reach=side<0?x:w-x;
+  c.save();c.translate(x,H);c.scale(side,1);
+  for(let layer=0;layer<3;layer++){
+   const start=reach*[.04,.17,.42][layer];
+   const ink=['#a34e45','#255467','#0a303f'][layer];
+   // Leave a notch of backlit mist between the boughs for the cage.
+   const mist=a=>side<0?1:1-.94*Math.exp(-(((a+x-tower)/Math.max(10,scale*176))**2));
+   const bank=a=>-height*(a/reach-start/reach)*(.58+.16*layer)*(1+.18*sin(a*.045+layer))*mist(a);
+   c.fillStyle=ink;c.beginPath();c.moveTo(start,0);
+   for(let a=start;a<=reach+4;a+=3)c.lineTo(a,bank(a));
+   c.lineTo(reach+4,1);c.closePath();c.fill();
+   for(let a=start;a<reach+25;){
+    const size=height*mist(a)*(.08+layer*.11+rand()*.56)*(a/reach)**.67*(layer+1)*.61;
+    const foot=bank(a)+2;
+    rect(ink,a-size*.018,foot-size,size*.036,size);
+    for(let i=0;i<11;i++){
+     const b=foot-size*(1-i*.077),L=size*(.044+i*.016)*(.69+rand()*.58);
+     for(const dir of [-1,1]){
+      strokeLake(ink,a,b,L*dir,size*.095,size*.185,size*.21);
+      strokeLake(dir<0?'#ffb862ad':'#06283473',a,b,L*dir,size*.091,.68,size*.21)
+     }
+    }
+    a+=Math.max(2,size*(.1+rand()*.27))
+   }
+  }
+  c.restore()
+ }
+ haze(x,y,w*.185,height*.88,[[0,'#fffcd3'],[.24,'#fff38fa3'],[.68,'#ff954531'],[1,'#ff552300']]);
+}
+function lakefront({x,H,top,span,blue,dawn}){
+ const k=Math.max(.1,Math.min((H-top)/135,span/360,1.15));
+ // A distant, broken shore on the far left, with the twin antennae in silhouette.
+ const end=x*(blue?.72:dawn?.42:.49);
+ for(let level=0;level<2;level++){
+  for(let a=0;a<end;){
+   const width=k*(3+rand()*9),height=k*(2+rand()*13)*(1-.44*level);
+   rect(level?'#1c354e':'#71475999',a,H-height,width,height+1);
+   if(!dawn&&rand()<.47)rect('#ffe6a3',a+1,H-height*.6,1.3,1);
+   a+=width+.32
+  }
+ }
+ const a=end*.52;
+ rect('#29364d',a-4*k,H-23*k,8*k,24*k);
+ rect('#29364d',a-3*k,H-27*k,6*k,6*k);
+ for(const d of [-2,2])rect('#29364d',a+d*k,H-34*k,.7,9*k)
+ if(dawn){
+  for(const [u,v,size] of [[.572,.42,1],[.643,.31,.68],[.615,.54,.47]]){
+   const s=size*Math.min(.96,(H-top)/84);
+   c.save();c.translate(span*u,top+(H-top)*v);c.rotate(-.22);c.scale(s,s);
+   c.fillStyle='#243651';c.beginPath();c.moveTo(-12,-4);
+   c.quadraticCurveTo(-5,-5,0,0);c.quadraticCurveTo(6,-5,14,-3);
+   c.quadraticCurveTo(6,-3,0,4);c.quadraticCurveTo(-5,-2,-12,-4);c.fill();c.restore()
+  }
+ }
+}
+function waterWash({x,H,span,blue,dawn,last,tower}){
+ const colors=blue?['#79688e','#2a4d79','#153456','#071834','#06122a']:
+  last?['#cf707e','#614972','#243661','#122548','#050f24']:
+  ['#93c2af','#309293','#126074','#0a3b54','#042339'];
+ const D=h-H;
+ rect(grad(H,h,...colors),0,H,w,D);
+ haze(x,H,span*.36,D*.6,[[0,blue?'#fff5ca':'#fff7bb'],[.24,blue?'#a7dfff67':'#ffb65bbf'],[1,'#fb7e5400']]);
+ // Marks flatten toward the vanishing point. The turned tips keep a fine keyline.
+ for(let j=0;j<385;j++){
+  const f=rand()**1.7,b=H+f*D,a=w*(rand()*1.5-.4);
+  const L=(.016+rand()*.19)*(1+f)*Math.min(w,960);
+  const slope=(x-a-L*.5)/w*L*.24*f;
+  const depth=.35+f**1.28*(3+rand()*18);
+  const bow=sin(j*.64)*depth*1.35;
+  const cool=blue||last;
+  drag(j%3?'#041b3861':cool?'#adabe049':'#8cead960',
+   j%3?'#0c223344':cool?'#d5d8fb2b':'#b8ffe745',a,b,L,bow,depth,slope);
+  if(j%4===0)strokeLake(cool?'#f7d0d481':'#ceffedb5',a,b,L,bow,.6+f*1.3,slope)
+ }
+ rect('#ffdda78a',0,H,w,1);
+ if(dawn){
+  // Rotate the brush about the sun so each broken streak keeps a fine
+  // edge even where it comes almost straight towards the viewer.
+  const reach=Math.min(D*.44,span*.61);
+  for(let j=0;j<36;j++){
+   const drift=span*(rand()-.34)*1.48;
+   const length=Math.hypot(drift,reach);
+   const start=rand()**2*.42*length;
+   const run=(.26+rand()*.74)*(length-start);
+   c.save();c.translate(x,H+1);c.rotate(Math.atan2(reach,drift));
+   const beam=c.createLinearGradient(start,0,start+run,0);
+   beam.addColorStop(0,'#fffadd91');beam.addColorStop(.56,'#ffeaad45');beam.addColorStop(1,'#ffcf8600');
+   strokeLake(beam,start,0,run,0,.6+run*.017);
+   strokeLake(beam,start,1,run*.92,0,.54);
+   c.restore()
+  }
+  for(let i=0;i<8;i++){
+   const dy=(.07+i*.019)*D;
+   drag('#ffcb6654','#ffebac69',x,H+1,span*(.64+i*.021),dy*.66,1+i*.38,dy)
+  }
+ }
+ haze(tower,H,span*.072,D*.37,[[0,'#ed9d7caa'],[1,'#c1618700']])
+}
+
+// Use the very same tower plate as the front of the postcard. At this
+// distance the silhouettes of the cable posts and steel piles carry the deck.
+function distantPier({tower:x,H,scale:s,blue}){
+ const y=H-164*s;
+ c.save();c.translate(x,y);c.scale(s,s);
+ const end=(w-x)/s+5;
+ rect('#15172c',-119,169,end+119,21);
+ for(let a=-115;a<end;a+=10){
+  rect('#542f4c',a,172,6,17+sin(a)*2);
+  rect('#cb756b',a,171,1.5,14+cos(a)*3)
+ }
+ rect('#34233e',-122,167,end+122,8);
+ rect(blue?'#a28499':'#ffc784',-122,166,end+122,2);
+ for(let a=-114;a<end;a+=24){
+  rect('#181a34',a,149,2.5,19);
+  for(let b of [152,161]){
+   c.strokeStyle='#211e35';c.lineWidth=1.5;c.beginPath();c.moveTo(a,b);
+   c.quadraticCurveTo(a+12,b+2,a+24,b);c.stroke()
+  }
+ }
+ prattLight();
+ c.restore();
+ const radius=4+s*54;
+ haze(x,y,radius,radius,[[0,'#ffffea'],[.12,'#ffdd74f5'],[.32,'#ff9e379e'],[.64,'#ff79243f'],[1,'#ff582000']]);
+ haze(x,y,2.25*radius,.68+2.8*s,[[0,'#ffffed'],[.23,'#fff4baa3'],[1,'#ffb84e00']]);
+ oval('#fffff5',x,y,Math.max(.8,4.4*s));
+ spark(x,y,1.14+12*s,'#ffffed')
+}
+
+// Split-level view. The light refracts below the same pier and horizon.
+function belowSurface({x,H:top,span,tower,scale}){
+ const depth=h-top,R=Math.min(span*.32,h*.2,m?46:154),y=top+R*.22;
+ rect(grad(top,h,'#194459','#178393','#0c6071','#063b55','#02172d'),0,top,w,depth);
+ haze(x,y,R*3.4,R*2.8,[[0,'#ffffcd'],[.26,'#69f0c6'],[.68,'#188e97b3'],[1,'#11355300']]);
+ // The rippled ceiling is brightest directly overhead.
+ for(let i=0;i<225;i++){
+  const f=rand()**1.8,a=rand()*w*1.3-.24*w;
+  const L=(rand()*.21+.023)*w;
+  const b=top+f*R*1.3,tilt=(x-a-L*.5)/w*L*.43;
+  drag(i%3?'#032e4c77':'#acffda9c',i%3?'#0840533f':'#cdffe175',a,b,L,(rand()-.5)*R*.25,1+rand()*R*.09,tilt)
+ }
+ lightFan(x,y,-w*.105,depth*1.17,.54,.38);
+ lightFan(x,y,w*.41,depth*.95,.54,.29);
+ haze(x,y,R*1.5,R*.8,[[0,'#fffffa'],[.15,'#fffdd6'],[.39,'#b3ffdbb8'],[1,'#9afde000']]);
+ for(let i=0;i<45;i++){
+  const a=rand()-.5;
+  strokeLake('#ffffdfa8',x+a*R*1.7,y+(rand()-.5)*R*.53,R*(.07+rand()*.47),R*a*.21,R*.038,-a*R*.16)
+ }
+ for(let i=0;i<175;i++){
+  const a=rand()*w,b=top+depth*rand(),r=.36+rand()**4*2.8;
+  oval('#cbffe779',a,b,r*.8,r);
+  if(r>1.4)oval('#12506c9c',a+.15,b+.45,r*.62,r*.75)
+ }
+ // The submerged face of the sheet piling fades down into blue.
+ c.save();c.translate(tower-scale*115,top+scale*22);c.transform(1,.18,0,1,0,0);
+ for(let i=0;i<16;i++){
+  const a=span*.025*i,b=R*.025*i,L=span*.021;
+  rect(grad(b,h,'#051d36eb','#0d4259aa','#061e3300'),a,b,L,h);
+  rect(grad(b,h*.6,'#83ddbb99','#14476700'),a+L*.78,b,L*.18,h)
+ }
+ c.restore()
+}
+
+function printExposure(){
+ exposure=frameExposure();
+ const sheet=$('#creek'),main=c;
+ sheet.width=cv.width;sheet.height=cv.height;
+ c=sheet.getContext('2d');c.setTransform(main.getTransform());
+ const shot=exposure;
+ try{
+  seed=488;
+  skyWash(shot);
+  if(shot.woods)creekBanks(shot);
+  else lakefront(shot);
+  if(shot.deep){
+   c.save();c.beginPath();c.rect(0,shot.H,w,h-shot.H);c.clip();
+   belowSurface(shot);c.restore()
+  }else waterWash(shot);
+  if(shot.woods)lightFan(shot.x,shot.y,shot.crossing-shot.x,h*.36,.47,.57);
+  distantPier(shot);
+  shot.paper=sheet
+ }finally{c=main}
+}
+function glints(x,y,reach,width,drift,phase,moon=false){
+ for(let j=0;j<112;j++){
+  const f=rand()**1.45,u=sin(phase+6.2*j);
+  const spread=width*(.19+f*.85);
+  const mid=x+drift*f+(rand()+rand()-1)*spread;
+  const L=spread*(.26+rand()*.9),b=y+f*reach+f*u*2;
+  c.globalAlpha=(.84+.16*u)*(1-f*.87);
+  strokeLake(j%3===0?'#ffffe8':moon?'#aee5ff':j%3===1?'#ffb354':'#ffea99',
+    mid-L*.5,b,L,f*4*u,.66+f*(1+rand()*3),-f*1.9)
+ }
+ c.globalAlpha=1
+}
+function showExposure(){
+ const {paper,x,y,H,tower,scale,span,r,blue,deep,dawn,woods,panorama,crossing}=exposure;
+ const phase=t*PI/8,pulse=.5+.5*cos(phase),D=h-H;
+ c.drawImage(paper,0,0,w,h);
+ const radius=(deep?Math.min(span*.43,205):blue?Math.min(r,span*.088)*4:r*2.86)*(1+pulse*.16);
+ c.save();c.globalCompositeOperation='screen';
+ haze(x,y,radius,radius*.68,[[0,'#ffefbf7a'],[1,'#ff993600']]);
+ if(!deep){
+  const drift=dawn?span*1.09:woods?crossing-x:-span*.055;
+  const reach=dawn?(panorama?.18:.26):woods?.36:.86;
+  glints(x,H+1,D*reach,span*(dawn?.26:.105),drift,phase,blue);
+ }
+ const R=(5+scale*44)*(.82+.26*pulse);
+ haze(tower,H-164*scale,R,R,[[0,'#ffffe9'],[.17,'#ffc15c8c'],[1,'#ff6c2900']]);
+ glints(tower,H+26*scale,D*(deep?.2:.73),4+scale*24,-13*scale,phase+.81);
+ c.beginPath();c.rect(0,H,w,D);c.clip();
+ // A few long rolling edges, no drift of the shoreline or paper.
+ for(let i=0;i<65;i++){
+  const f=rand(),a=(rand()*1.32-.28)*w;
+  const b=deep?H+f*Math.min(114,h*.15):H+D*f;
+  const L=w*(.036+rand()*.22);
+  const u=sin(phase+4.77*i);
+  strokeLake(deep?'#9dfed86e':'#93e5ec45',a,b+u*f*3,L,u*f*16,.6+f*2.6,(x-a-L*.5)/w*L*.12*f)
+ }
+ c.restore()
+}
 
 let opening=paused?9:0,nightLayer=null,brushLayer=null,paintKey='',sparkStart=paused?-9:0,landed=paused?3:0;
 const clamp01=x=>Math.max(0,Math.min(1,x));
@@ -2025,21 +2330,33 @@ function replayStar(){
 
 function draw(){
  seed=503
- if(route==='games'){if(!creekReady){seed=creekSeed;creek();seed=503;creekReady=true}landscape();return}
- if(route==='home')goldenShore();else{
- let H=h*(v===1?(m?.335:.48):(m?.724:.59)),X=w*(v?.51:.67);
- if(route==='log')X=logSun.x;
- if(v==2)deep();else{sky(H,X);water(H,X);if(!v)shore(H,X);else rect(grad(H-40,H+90,'#0d384000','#07303b99'),0,H-40,w,130)}
+ if(route!=='home'&&route!=='studio'){
+  showExposure();
+  if(rings.length){
+   c.save();c.beginPath();c.rect(0,exposure.H,w,h-exposure.H);c.clip();
+   drawRings();c.restore()
+  }
+  return
  }
- for(let r of rings){let a=t-r.t;if(a>2)continue;c.strokeStyle='rgba(255,248,184,'+(.8-a*.4)+')';for(let j=1;j<=3;j++){c.beginPath();c.ellipse(r.x,r.y,8+a*49+j*12,(8+a*49+j*12)*(v==2?1:.24),0,0,2*PI);c.stroke()}}
+ if(route==='home')goldenShore();
+ else{
+  const H=h*(m?.724:.59),X=w*.67;
+  sky(H,X);water(H,X);shore(H,X)
+ }
+ drawRings();
  if(!v&&c.canvas===cv)starlight();
  if(route==='home'){lanternLight();return}
- landscape();rect(grad(h*.77,h,'#09253200','#061e2fee'),0,h*.77,w,h*.23)
+ rect(grad(h*.77,h,'#09253200','#061e2fee'),0,h*.77,w,h*.23)
+}
+function drawRings(){
+ for(let r of rings){let a=t-r.t;if(a>2)continue;c.strokeStyle='rgba(255,248,184,'+(.8-a*.4)+')';for(let j=1;j<=3;j++){c.beginPath();c.ellipse(r.x,r.y,8+a*49+j*12,(8+a*49+j*12)*(v==2?1:.24),0,0,2*PI);c.stroke()}}
 }
 function size(){
  w=cv.clientWidth;h=cv.clientHeight;m=route==='home'?matchMedia('(max-width:760px)').matches:w<=760;
- if(route==='log')logSun=frameLogSun();
- let d=Math.min(1.6,devicePixelRatio);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);if(route==='home')setShore();draw()
+ let d=Math.min(1.6,devicePixelRatio);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);
+ if(route==='home')setShore();
+ else if(route!=='studio')printExposure();
+ draw()
 }
 function motion(){
  document.body.classList.toggle('paused',paused);
@@ -2058,18 +2375,26 @@ reducedMotion.addEventListener('change',e=>{
 $('#pause').onclick=()=>{paused=!paused;motion()}
 cv.onclick=()=>{if(route!=='home')location.hash='home'};
 cv.onpointermove=e=>{if(paused||route!=='home')return;px=e.offsetX/w;py=e.offsetY/h;if(e.buttons&&(!rings.length||t-rings.at(-1).t>.12))cv.onpointerdown(e)}
-cv.onpointerdown=e=>{if(paused||route!=='home')return;px=e.offsetX/w;py=e.offsetY/h;rings.push({x:e.offsetX,y:e.offsetY,t});rings=rings.slice(-9)}
+cv.onpointerdown=e=>{
+ if(paused||route==='studio')return;
+ if(route==='home'){px=e.offsetX/w;py=e.offsetY/h}
+ else if(e.offsetY<exposure.H)return;
+ rings.push({x:e.offsetX,y:e.offsetY,t});rings=rings.slice(-9)
+}
 let last=0,frameId=null;
 function syncMotion(){
  if(frameId!==null)cancelAnimationFrame(frameId);
  last=performance.now();
- frameId=paused||route==='games'?null:requestAnimationFrame(loop)
+ frameId=paused?null:requestAnimationFrame(loop)
 }
 function loop(n){
  // The scene fills the fixed viewport. No layout read is needed per frame.
  if(n-last>32){
   t+=Math.min(.07,(n-last)/1000);
-  last=n;advanceStar();draw()
+  last=n;
+  if(route==='home'||route==='studio')advanceStar();
+  else if(rings.length)rings=rings.filter(r=>t-r.t<2);
+  draw()
  }
  frameId=requestAnimationFrame(loop)
 }
@@ -2343,25 +2668,6 @@ const edge=[
 return '<svg aria-hidden="true" viewBox="0 0 220 126" preserveAspectRatio="xMidYMid slice"><rect width="220" height="126" fill="'+p+'"/>'+plate+'<g transform="'+figures+'">'+edge+a+overlay+'</g></svg>'
 }
 
-function landscape(){
- if(route==='games'){
- let src=$('#creek'),k=Math.max(w/1200,h/700),W=k*1200,H=k*700;
- if(m)c.drawImage(src,(w-W)*.5,(h-H)*.45,W,H);
- else{
- const bw=Math.max(w*.40,Math.min(w*.96,h*1.86)),bh=Math.max(h*1.02,bw*700/1200),bx=w*.22-bw*.63,by=Math.min(0,h*.29-bh*.30);
- c.drawImage(src,bx,by,bw,bh);
- const strip=Math.max(bw*.15,w*.09),sw=180;
- for(let x=bx+bw,reverse=true;x<w;x+=strip,reverse=!reverse){
- c.save();c.translate(x+(reverse?strip:0),by);c.scale(reverse?-1:1,1);
- c.drawImage(src,1200-sw,0,sw,700,-.5,0,strip+1,bh);c.restore()
- }
- }
- if(!m){let L=w*.48,a=c.createLinearGradient(0,0,L,0);a.addColorStop(0,'#082f37a8');a.addColorStop(.58,'#113c4366');a.addColorStop(1,'#113c4300');rect(a,0,0,L,h)}
- c.save();c.globalAlpha=.45;for(let i=0;i<43;i++){let x=(i*127.2)%w,y=h*(.48+(i%15)*.031);oval('#fef3af',x+sin(i)*12,y,3+i%8,1.1)}c.restore()
- rect(grad(0,h,'#0929368a','#0a283400','#031f30e8'),0,0,w,h)
- }
- if(route==='film'){pigment();c.save();c.globalAlpha=.68;c.drawImage(nightLayer,0,0,w,h);c.restore()}
-}
 let fade=null,ready=false,enteredFrom=null;
 function wipe(){
  if(fade){fade.remove();fade=null}
@@ -2404,12 +2710,13 @@ function go(){
  v=page==='log'?1:page==='instagram'?2:0;
  document.body.dataset.v=v;
  if(page!=='home'){opening=8;landed=3;sparkStart=t-8}
+ // Measure the scene margins with the full sheet already in place.
+ if(page==='instagram'&&!$('.wall').children.length)fillGrid(getGrid());
  rings=[];size();syncMotion();
  document.title=page==='home'?'Ted Brady · Lake Michigan':({games:'Games',film:'Between swells',log:'Lake log',instagram:'Instagram',about:'About',studio:'Photo studio'})[page]+' · Ted Brady'
  if(page==='film')openFilm()
  if(page==='log'){logList.scrollTop=0;fitLog()}
  if(page==='instagram'){
-  if(!$('.wall').children.length)fillGrid(getGrid());
   $('.printTray').scrollTop=0;
   printEdges()
  }
