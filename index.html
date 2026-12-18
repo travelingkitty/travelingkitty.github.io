@@ -529,10 +529,120 @@ body.paused #games *,body.paused #games:before,body.paused #games:after{transiti
  .gameTitle b{font-size:34px}
  .synopsis{font-size:15px}
 }
+/* Golden hour on the shore */
+body[data-page="home"] #top nav{background:linear-gradient(#04172bee,#061d3296 60%,transparent)}
+body.inside:not([data-page="games"]) #top nav .brand{min-width:44px;min-height:44px}
+body[data-page="home"] #top .brand,body.inside .bearing,body.inside #pause svg,body[data-page="games"] #top #pause{display:none}
+#top #pause,#top #skipstar{
+ width:auto;min-height:44px;flex:none;color:var(--milk);background:none;
+ font:bold 15px/1.12 Arial,sans-serif;text-decoration:underline;text-decoration-color:#fff1d385;
+ text-underline-offset:5px;text-shadow:0 1px 3px #051c34
+}
+#top #pause{gap:10px;padding-inline:4px;order:0}
+body[data-page="home"] #top #pause{order:-1}
+#pause svg{width:34px;height:24px}
+#top #skipstar{position:absolute;right:5%;bottom:5.3%;z-index:3;font:italic bold 19px Georgia,serif}
+#top #skipstar:hover,#top #pause:hover{text-decoration-color:currentColor}
+body[data-page="home"] #top nav .group a,body[data-page="home"] #top nav .corner a{font-size:clamp(15px,1.16vw,19px)}
+@media(min-width:761px){
+ body.inside:not([data-page="games"]) #top nav .group{margin-inline:auto}
+ body.inside #top #pause{margin-right:1vw}
+}
+@media(min-width:761px) and (max-width:1050px){
+ body.inside:not([data-page="games"]) #top nav{gap:8px;padding-inline:2.5%}
+ body.inside:not([data-page="games"]) #top nav .group{gap:14px}
+ #top #pause{font-size:14px}
+}
+@media(max-width:760px){
+ body.inside:not([data-page="games"]) #top nav{gap:6px;padding-inline:3%}
+ body.inside:not([data-page="games"]) #top nav .brand{gap:5px}
+ body.inside:not([data-page="games"]) #top nav .brand span{display:inline;font-size:16px}
+ body.inside:not([data-page="games"]) #top nav .brand svg{width:26px}
+ #top #pause{padding:0;font-size:14px;gap:8px}
+ #pause svg{width:29px}
+ #top #skipstar{bottom:calc(4.1% + 51px + max(7px,env(safe-area-inset-bottom)));right:6.2%;font-size:16px}
+}
+@media(max-width:440px){
+ body.inside #top nav #pause{width:54px;font-size:13px;line-height:1.22;text-decoration:none}
+ body.inside #top nav #pause span{border-bottom:1px solid #fff1d385;padding-bottom:2px}
+ body.inside:not([data-page="games"]) #top nav .corner a{font-size:13px;padding-inline:9px}
+}
+body[data-page="home"] #top .intro{
+ inset:0;transform:none;--edge:6.8%;--letter:min(12.65vw,19.6dvh);
+ color:#fff1ce
+}
+#top .intro #caption,#top .intro h1,#top .intro p,#top .intro .cta{
+ position:absolute;left:var(--edge);margin:0
+}
+#top .intro #caption{top:19%;line-height:1}
+#top .intro h1{
+ top:30.5%;left:calc(var(--edge) - .04em);white-space:nowrap;
+ font-size:var(--letter);line-height:1;letter-spacing:-.074em;word-spacing:.065em;
+ pointer-events:none;animation:none;transform:rotate(-5deg);transform-origin:left bottom;
+ -webkit-text-stroke:.038em #081f30;paint-order:stroke fill;
+ text-shadow:.012em .022em #bf5d3e,.023em .041em #091e2a,.036em .057em #091e2a,0 0 .04em #071d31,0 0 .09em #071d31
+}
+#top .intro p{
+ top:54.2%;font:clamp(18px,min(1.8vw,2.94dvh),29px)/1.3 Georgia,serif;
+ width:13.45em;max-width:90%;color:#fff6de;text-shadow:0 1px 2px #031b2c,0 0 5px #031b2c
+}
+#top .intro .cta{
+ top:73%;translate:0 -50%;padding:0 25px;min-height:clamp(52px,6.8dvh,68px);
+ gap:25px;background:var(--gold,#ffb432);color:#102638;border-radius:6px;
+ font:bold clamp(18px,1.4vw,22px)/1 Arial,sans-serif;letter-spacing:-.02em;
+ box-shadow:inset 0 2px #ffe095,0 3px #ad5c27,0 6px #061d2e,0 0 34px var(--halo,#f69f3433);
+ transition:transform .2s ease,background .2s ease
+}
+#top .intro .cta span{font-size:1.2em}
+#top .intro .cta:hover{background:#ffc45a;text-decoration:none}
+#top .intro .cta:active{transform:translateY(2px)}
+.bearing{
+ position:absolute;left:6.8%;bottom:5.3%;pointer-events:none;
+ font:900 clamp(40px,min(4.35vw,7.3dvh),82px)/1 'Arial Black',Arial,sans-serif;
+ color:#ffedc3;letter-spacing:-.06em;text-shadow:0 .045em #061929,0 0 6px #061929;
+ display:flex;flex-direction:column;gap:.16em;width:max-content
+}
+.bearing span{font:bold max(13px,.264em)/1.2 Arial,sans-serif;letter-spacing:.125em;color:var(--milk)}
+.bearing b{font-weight:900;white-space:nowrap}
+@media(min-width:761px) and (max-width:880px){
+ #top .intro p{font-size:17px}
+}
+@media(min-width:761px) and (max-width:1150px){
+ body[data-page="home"] #top nav{gap:8px;padding-inline:3%}
+ body[data-page="home"] #top nav .group{gap:15px}
+ body[data-page="home"] #top nav .group a,body[data-page="home"] #top nav .corner a{font-size:15px}
+ body[data-page="home"] #top nav .brand span{display:none}
+}
+@media(max-width:760px){
+ body[data-page="home"] #top nav{padding:9px 5% 17px;gap:6px}
+ body[data-page="home"] #top nav .group{background:#071f32}
+ body[data-page="home"] #top nav .group a,body[data-page="home"] #top nav .corner a{font-size:clamp(14px,3.85vw,16px)}
+ body[data-page="home"] #top nav .corner a{padding:0 12px}
+ body[data-page="home"] #top .intro{--edge:6.2%;--letter:min(17.9vw,10.55dvh)}
+ #top .intro #caption{top:14%}
+ #top .intro h1{top:23%;text-shadow:.018em .03em #bc593d,.04em .056em #091e2a,0 0 .045em #071d31,0 0 .095em #071d31}
+ #top .intro p{top:36%;font-size:clamp(17px,min(4.92vw,2.51dvh),24px);line-height:1.32}
+ body[data-v="0"] #top .intro .cta{top:54%;margin:0;min-height:clamp(48px,6.35dvh,58px);padding-inline:19px;gap:19px}
+ .bearing{left:6.2%;bottom:calc(4.1% + 51px + max(7px,env(safe-area-inset-bottom)));
+   font-size:clamp(36px,min(10.4vw,6dvh),54px)}
+ .bearing span{font-size:max(12px,.26em);letter-spacing:.092em}
+}
+@media(max-width:760px) and (max-height:700px){
+ #top .intro #caption{top:13%}
+ #top .intro p{top:35%}
+ body[data-v="0"] #top .intro .cta{top:54.5%}
+}
+@media(prefers-reduced-motion:reduce){#top .intro .cta:hover,#top .intro .cta:active{transform:none}}
+#caption .mark{display:inline-block;vertical-align:bottom;transform:rotate(-5deg);transform-origin:left bottom;font-size:clamp(19px,min(5.65vw,4dvh),44px);text-transform:none;letter-spacing:normal;line-height:1;color:#fff2d4;text-shadow:0 2px #061d32,0 0 5px #061d32}
+#caption .salute{display:flex;align-items:center;gap:.42em;font:italic bold 1.09em/1.08 Georgia,serif;letter-spacing:-.045em;color:#ffe0a1;margin-bottom:.15em}
+.salute svg{width:2.25em;height:.62em;flex:1;filter:drop-shadow(0 2px 0 #061d32)}
+#caption .lake{display:block;font:900 1em/1.05 'Arial Black',Arial,sans-serif;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap}
+@media(max-width:760px){#caption .mark{font-size:min(5.95vw,3.4dvh)}}
+
 </style>
 <body data-v="0"><header id="top"><canvas aria-hidden="true"></canvas><div class=grain></div>
-<nav><a class="brand" href="#home" aria-label="Ted Brady, home"><svg viewBox="0 0 60 38" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 23Q9 30 17 23T32 23T47 23T60 23M2 32Q9 39 17 32T32 32T47 32T60 32M12 17a17 17 0 0 1 34 0"/></svg><span>Ted Brady</span></a><div class="group" aria-label="Portfolio"><a href="#games">Games</a><a href="#film">Film</a><a href="#lake-log">Lake log</a><a href="#instagram">Instagram</a></div><div class="corner"><a href="#about">About &amp; email ↗</a></div></nav><div class=intro><small id=caption></small><h1>Ted <span>Brady</span></h1><p>I make games in Chicago. When the wind turns north, I go surf Lake Michigan.</p><a class=cta target="_blank" rel="noopener" href="https://play.unity.com/en/games/b1361d72-c04c-43b1-ae73-943453a682e9/crick">Play Crick <span>↗</span></a></div>
-<div class=bar><div class=group><button id=prev aria-label="Previous postcard">←</button><button id=next aria-label="Next postcard">→</button><strong id=place aria-live=polite></strong></div><div class=group><button id="skipstar" type="button" aria-label="Replay the skipping star">✦ Skip a star</button><span class=hint id=hint></span><button id=pause aria-label="Pause motion">Ⅱ</button></div></div><canvas hidden id="creek"></canvas><main>
+<nav><a class="brand" href="#home" aria-label="Ted Brady, home"><svg viewBox="0 0 60 38" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 23Q9 30 17 23T32 23T47 23T60 23M2 32Q9 39 17 32T32 32T47 32T60 32M12 17a17 17 0 0 1 34 0"/></svg><span>Ted Brady</span></a><div class="group" aria-label="Portfolio"><a href="#games">Games</a><a href="#film">Film</a><a href="#lake-log">Lake log</a><a href="#instagram">Instagram</a></div><button type="button" id="pause"><svg aria-hidden="true" viewBox="0 0 60 38" fill="none" stroke="currentColor" stroke-width="4"><path d="M2 23Q9 30 17 23T32 23T47 23T60 23M2 32Q9 39 17 32T32 32T47 32T60 32M12 17a17 17 0 0 1 34 0"/></svg><span>Pause motion</span></button><div class="corner"><a href="#about">About &amp; email ↗</a></div></nav><div class=intro><small id="caption" aria-label="Greetings from Lake Michigan"><span class="mark"><span class="salute">Greetings from<svg aria-hidden="true" viewBox="0 0 70 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M2 5Q10 -1 18 5T34 5T50 5T66 5M2 13Q10 7 18 13T34 13T50 13T66 13"/></svg></span> <span class="lake">Lake Michigan</span></span></small><h1>Ted <span>Brady</span></h1><p>I make games in Chicago. When the wind turns north, I go surf Lake Michigan.</p><a class=cta target="_blank" rel="noopener" href="https://play.unity.com/en/games/b1361d72-c04c-43b1-ae73-943453a682e9/crick">Play Crick <span>↗</span></a></div>
+<div class="bearing"><b>42.01° N</b><span>ROGERS PARK, CHICAGO</span></div><button id="skipstar" type="button">Skip a star</button><canvas hidden id="creek"></canvas><main>
 <section id="games" aria-labelledby="gamesHeading" hidden>
  <div class="gameCase">
  <div class="shelf">
@@ -714,7 +824,7 @@ for(const [title,data] of Object.entries(logs)){
 logTabs.firstElementChild.click();
 for(let s of SOCIAL.filter(x=>x.u)){let a=document.createElement('a');a.href=s.u;a.textContent=s.k+' ↗';$('#foot').prepend(a)}
 $('#copy').onclick=async function(){try{await navigator.clipboard.writeText($('.email').textContent);this.textContent='Copied'}catch{let r=document.createRange();r.selectNodeContents($('.email'));getSelection().removeAllRanges();getSelection().addRange(r);this.textContent='Selected · copy now'}};
-let route='home',homeView=0;let cv=$('canvas'),c=cv.getContext('2d'),{sin,cos,PI}=Math;
+let route='home';let cv=$('canvas'),c=cv.getContext('2d'),{sin,cos,PI}=Math;
 let v=+document.body.dataset.v,w,h,m,t=0,seed=3,px=.7,py=.62,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rings=[];
 function rand(){seed=seed*16807%2147483647;return seed/2147483647}
 function poly(color,...a){c.fillStyle=color;c.beginPath();for(let i=0;i<a.length;i+=2)c.lineTo(a[i],a[i+1]);c.closePath();c.fill()}
@@ -779,7 +889,7 @@ function sky(H,X){
  poly('#313e3a',x-s,y-4+b,x-3,y-3,x,y,x+4,y-4,x+s,y-6-b,x,y+3)}
 }
 function water(H,X){
- const swell=route==='log'?t*.27:t;
+ const swell=route==='home'?t*PI/11:route==='log'?t*.27:t;
  rect(grad(H,h,v?'#449b94':'#4aa699','#17646a','#082d3b'),0,H,w,h-H)
  for(let j=0;j<33;j++){
  let f=j/32,Y=H+(h-H)*f*f,dx=w/40,amp=(2+f*f*h*(v?.095:.032))*(.6+py*.65);
@@ -839,6 +949,251 @@ function shore(H,X){
  let x=rand()**2*w*.31,y=h+12,b=rand()*h*(.1+.32*(1-x/(w*.31))),d=rand()*100-35+sin(t+j)*3;
  poly(j%6?'#082b30':'#967d39',x-6,y,x+d*.38,y-b*.62,x+d,y-b,x+8,y)}
 }
+// All shore layers share the lens centre and the same waterline.
+let printSky,beacon;
+function haze(x,y,rx,ry,stops){
+ c.save();c.translate(x,y);c.scale(rx,ry);
+ const g=c.createRadialGradient(0,0,0,0,0,1);
+ for(const [k,color] of stops)g.addColorStop(k,color);
+ rect(g,-1,-1,2,2);c.restore()
+}
+function strokeLake(color,x,y,len,lift,thick,tilt=0){
+ c.fillStyle=color;c.beginPath();c.moveTo(x,y);
+ c.bezierCurveTo(x+len*.36,y+lift,x+len*.58,y+tilt+lift*.25,x+len,y+tilt);
+ c.bezierCurveTo(x+len*.68,y+tilt+thick*.52,x+len*.37,y+lift+thick*1.6,x,y);c.fill()
+}
+function sunset(H,x,y,s,sun){
+ rect(grad(0,H,'#0c2a47','#21597a','#66829b','#bb8290','#ec906e','#ffb360','#ffdd8e'),0,0,w,H+1);
+ haze(sun,H,w*.54,H*.51,[[0,'#ffe59c'],[.42,'#ffbd678c'],[1,'#ff714100']]);
+ haze(x,y,.31*w,.32*h,[[0,'#9d505584'],[.54,'#a75c6b46'],[1,'#95546e00']]);
+ // Long edges of cloud, curling out from the break over the lighthouse.
+ for(let i=0;i<68;i++){
+  let u=rand()*1.4-.28,a=u*w,b=rand()*H*.97,L=(.08+rand()*.55)*w;
+  let fall=(y-b)*.26,depth=(rand()**2*.031+.002)*h;
+  strokeLake(i%4===1?'#ffe9ad39':'#4431592b',a,b,L,-.029*h,depth,fall);
+  if(i%3===0)strokeLake('#ffedbd63',a,b,L*.8,-.021*h,1.3*s,fall*.78)
+ }
+ for(let i=0;i<120;i++){
+  let a=rand()*w,b=rand()*H*.78;
+  if(i%19===0)spark(a,b,s*(1.5+1.6*rand()),'#ffedb9ad');
+  else oval('#fff2ccb0',a,b,(.23+rand()*.69)*s)
+ }
+ let r=Math.min(w*.061,h*.049);
+ haze(sun,H,r*7,r*4.7,[[0,'#ffed9f'],[.22,'#ffc472d6'],[.57,'#ff975864'],[1,'#f8724600']]);
+ oval('#fff1a1',sun,H-r*.42,r);
+ haze(sun,H-r*.62,r*1.6,r*1.6,[[0,'#fff9cc'],[.45,'#fff6babb'],[1,'#ffcb6300']]);
+ for(let i=0;i<20;i++){
+  let a=rand()*w,b=H-r*rand()*2.5;
+  strokeLake(i%2?'#ffefb761':'#a564544a',a-w*.19,b,w*(.08+rand()*.29),-rand()*s*3,s*rand()*3,rand()*3)
+ }
+ // The lakefront, in two inks with a few lit windows.
+ const unit=Math.min(w/450,h/550)*(m?1:1.12);
+ c.save();c.translate(0,H);c.scale(unit,unit);
+ for(let layer=0;layer<2;layer++){
+  for(let a=-5;a<sun/unit-r/unit*1.18;){
+   let width=3+rand()*11,height=(3+rand()*21)*(1-.38*layer);
+   let ink=layer?'#14374a':'#4c4b58ac';
+   rect(ink,a,-height,width,height+1);
+   if(rand()>.46)rect(ink,a+width*.32,-height-2,width*.48,3);
+   if(layer&&width>6)rect('#ffd48d',a+1,-height*.5,1.5,1);
+   a+=width+rand()*2
+  }
+ }
+ const high=(a,b,width,twin)=>{
+  let ink='#233548';
+  rect(ink,a-width*.5,-b,width,b);
+  rect(ink,a-width*.34,-b-5,width*.68,6);
+  rect(ink,a-1,-b-10,3,6);
+  for(let dx of (twin?[-.28,.28]:[0]))rect(ink,a+width*dx,-b-16,.95,14);
+  rect('#bd7459',a+width*.5-1,-b,1,b-12);
+  for(let j=0;j<6;j++)rect('#ffdc916e',a-width*.27,-b+3+j*4,width*.23,1)
+ };
+ high(sun*.33/unit,37,10,false);high(sun*.56/unit,53,14,true);high(sun*.76/unit,29,8,false);
+ c.restore();
+ // Pairs of gulls above the headland.
+ for(const [a,b,k] of [[.91,.72,1],[.945,.66,.61],[.865,.755,.65],[.59,.826,.55]]){
+  c.save();c.translate(w*a,H*b);c.rotate(-.24);c.scale(k*s,k*s);
+  c.fillStyle='#0a273d';c.beginPath();c.moveTo(-12,-4);
+  c.quadraticCurveTo(-5,-5,0,0);c.quadraticCurveTo(6,-5,14,-3);
+  c.quadraticCurveTo(6,-3,0,4);c.quadraticCurveTo(-5,-2,-12,-4);c.fill();c.restore()
+ }
+ pigment()
+}
+function setShore(){
+ const H=h*(m?.754:.644),x=w*(m?.79:.805),s=Math.min(h*(m?.00128:.00203),w*(m?.00342:.00185));
+ const y=H-165*s,sun=w*(m?.513:.566);
+ const title=$('.intro h1'),play=$('.intro .cta');
+ title.style.scale='';
+ const available=Math.min(w*(m?.853:.592),h*(m?.502:1.03));
+ title.style.scale=Math.min(1.13,available/Math.max(1,title.offsetWidth))+' 1';
+ const box=title.getBoundingClientRect(),frame=cv.getBoundingClientRect(),ticket=play.getBoundingClientRect();
+ // Bearings measured from the leftward horizontal, positive above the lantern.
+ function aim(box,f){
+  const dx=x-(box.left-frame.left+box.width*f);
+  const dy=y-(box.top-frame.top+box.height*(.5+(.5-f)*.42));
+  return Math.atan2(dy,dx)
+ }
+ const heading=aim(box,.50),button=aim(ticket,.50);
+ beacon={H,x,y,s,sun,title,play,heading,button,first:aim(box,.18),last:aim(box,.69),
+  imprint:$('.bearing').offsetTop,replay:$('#skipstar').offsetTop+14,
+  high:Math.max(heading,aim(box,.68))+(m?.13:.16),low:button-(m?.17:.10),
+  reach:Math.max(w*.96,Math.hypot(x,y-box.top+frame.top)*1.17)};
+ printSky=document.createElement('canvas');printSky.width=cv.width;printSky.height=cv.height;
+ const main=c;c=printSky.getContext('2d');c.setTransform(main.getTransform());seed=488;
+ sunset(H,x,y,s,sun);c=main;
+ beacon.beam=makeBeam();
+}
+function waves(H,x,s,sun,phase){
+ const D=h-H;
+ // Use the original cut brush faces and the same wake displacement for each skip.
+ water(H,x);
+ rect(grad(H,h,'#ee9f523d','#00466518','#031c388f'),0,H,w,D);
+ rect('#ffc271aa',0,H,w,1.5*s);
+ haze(sun,H,w*.155,D*.59,[[0,'#ffca73f5'],[.46,'#ff964962'],[1,'#f3824700']]);
+ haze(x,H+D*.35,w*.14,D*.82,[[0,'#ffa04399'],[.44,'#e99a5a46'],[1,'#ff9b4b00']]);
+ for(let j=0;j<94;j++){
+  const f=rand(),a=(rand()*1.2-.18)*w,b=H+D*f;
+  const length=w*(.028+rand()*.135)*(1+f),lift=D*(.008+f*.072)*sin(phase+7*a/w+j);
+  const slope=(.43-a/w)*length*.17*f;
+  strokeLake('#052e4396',a,b,length,lift,s*(.7+f*5),slope);
+  strokeLake('#a2edda8c',a,b,length*.84,lift*.9,s*(.35+f*1.45),slope*.85);
+ }
+ // Reflection paths break into shorter, brighter dabs near the horizon.
+ for(let lamp of [false,true]){
+  for(let j=0;j<(lamp?71:63);j++){
+   const f=rand()**1.25,spread=(lamp?.018+.119*f:.035+.072*f)*w;
+   const mid=(lamp?x:sun)-f*w*(lamp?.073:.092)+(rand()+rand()-1)*spread;
+   const len=(.16+rand()*.96)*spread,gleam=sin(phase+j*5.7);
+   const Y=H+f*D*(lamp?1:.66)+s*(1+f*3)*gleam;
+   const tone=j%4===0?'#fffbd3':j%3?'#ffcf76':'#ff8b46';
+   c.globalAlpha=(.84+.16*gleam)*(1-.56*f);
+   strokeLake(tone,mid-len*.5,Y,len,s*f*5*gleam,s*(.6+f*4)*(.6+rand()),-s*f*3)
+  }
+ }
+ c.globalAlpha=1;
+}
+function breakwater(H,x,s){
+ for(let j=0;j<30;j++){
+  let f=rand(),a=(m?.894:.866)+f*.155;
+  tree(w*a,H+3,(.07+f*(.22+rand()*.5))*s,'#102e3b')
+ }
+ c.save();c.translate(x,H+4*s);c.scale(s,s);
+ // Tapered masonry. Warm western edge, cool shadow to the right.
+ poly('#542d38',-32,0,-17,-148,17,-148,32,0);
+ poly('#b13f32',-29,0,-15,-148,9,-148,15,0);
+ poly('#ec7541',-29,0,-15,-148,-8,-148,-15,0);
+ poly('#ffcf7b',-31,0,-17,-148,-14,-148,-28,0);
+ poly('#ffe3a8',-26,-55,-22,-102,22,-102,26,-55);
+ poly('#9d7762',13,-55,10,-102,22,-102,26,-55);
+ poly('#fff3c4',-26,-55,-22,-102,-10,-102,-13,-55);
+ for(let j=-4;j>-144;j-=5)rect('#462c3536',-16-j*.058,j,25-j*.032,.65);
+ for(let j of [-119,-79,-38]){
+  rect('#ffd68b',-5,j-7,7,14);rect('#132839',-4,j-7,7,14);
+  rect('#1c2e39',-6,j+6,11,2);rect('#ffc367',-2,j-6,1.2,7)
+ }
+ rect('#10263b',-6,-21,15,21);oval('#10263b',1.5,-20,7.5,6);
+ rect('#dfa15b',-4,-18,2,17);
+ poly('#432736',-17,-128,-23,-146,23,-146,16,-137);
+ rect('#0d2434',-26,-155,52,10);rect('#dda461',-26,-154,41,1.5);
+ rect('#142b3b',-16,-183,32,29);rect('#ffaf42',-12,-180,24,21);
+ for(let i=-24;i<=24;i+=8)rect('#102638',i-.8,-164,1.6,12);
+ rect('#122333',-25,-165,50,2);rect('#ffca7c',-25,-165,26,.7);
+ rect('#152536',-1,-214,2,17);oval('#162838',0,-211,2.2);
+ poly('#412c35',-22,-182,-4,-199,4,-199,22,-182);
+ poly('#bf4a33',-22,-182,-4,-199,2,-199,10,-182);
+ poly('#ffb663',-22,-182,-4,-199,-2,-199,-13,-182);
+ rect('#102738',-22,-184,44,3);rect('#ffd279',-21,-181,26,1.4);
+ c.restore();
+ // Interlocked stone shelves, low enough to leave the tower silhouette intact.
+ const L=Math.min(w*.2,108*s);
+ for(let j=0;j<3;j++){
+  let a=x-L+j*L*.17;
+  while(a<w){
+   let b=L*(.24+rand()*.66),d=s*(4+rand()*8),y=H+s*(4+j*7)+rand()*4;
+   poly('#0d2b3c',a,y,a+b*.28,y-d,a+b*.8,y-d*.75,a+b,y,a+b*.92,y+d,a+b*.13,y+d*.93);
+   poly(j===0?'#d98450':'#905958',a,y,a+b*.28,y-d,a+b*.8,y-d*.75,a+b*.54,y+d*.3,a+b*.2,y+d*.52);
+   poly(j===0?'#ffda89':'#eaa361',a,y,a+b*.28,y-d,a+b*.8,y-d*.75,a+b*.32,y-d*.55);
+   a+=b*.86
+  }
+ }
+}
+// Paint a feathered angular profile once, then rotate this light on the glass.
+function makeBeam(){
+ const paper=document.createElement('canvas');
+ paper.width=1024;paper.height=1024;
+ const b=paper.getContext('2d'),g=b.createConicGradient(PI,0,512);
+ for(const [u,ink] of [[-1,'#ff8b3200'],[-.72,'#ffa84920'],[-.49,'#ffc05e66'],
+   [-.38,'#ffda8998'],[-.30,'#ffc47582'],[-.09,'#ffe898d9'],[0,'#fff2b6f4'],
+   [.14,'#ffdf91ca'],[.38,'#ffba5e78'],[.56,'#ffaf484c'],[1,'#ff8b3200']]){
+  g.addColorStop(.5+u*.46/(2*PI),ink)
+ }
+ b.fillStyle=g;b.fillRect(0,0,1024,1024);
+ b.globalCompositeOperation='destination-in';
+ const fade=b.createRadialGradient(0,512,0,0,512,1024);
+ for(const [d,a] of [[0,1],[.23,.85],[.54,.54],[.82,.32],[1,0]])fade.addColorStop(d,'rgba(0,0,0,'+a+')');
+ b.fillStyle=fade;b.fillRect(0,0,1024,1024);
+ return paper
+}
+function sweep(){
+ const {x,y,beam,reach,heading,button,high,low,title,play,first,last}=beacon;
+ // One return trip in sixteen seconds. Hold each end for six tenths.
+ const leg=8-Math.abs(8-(t+2)%16);
+ const angle=reducedMotion.matches?heading:high+(low-high)*smooth((leg-.30)/7.40);
+ const width=m?.46:.245;
+ c.save();c.translate(x,y);c.rotate(PI+angle);c.globalCompositeOperation='screen';
+ c.globalAlpha=.93;
+ const span=reach*Math.tan(width)/Math.tan(.46);
+ c.drawImage(beam,0,-span/2,reach,span);c.restore();
+ const light=(a,spread)=>1-smooth(Math.abs(angle-a)/spread);
+ function warm(word,bearing){
+  const heat=light(bearing,m?.58:.205);
+  word.style.color='rgb(255,'+Math.round(244-31*heat)+','+Math.round(218-99*heat)+')'
+ }
+ warm(title,first);warm(title.firstElementChild,last);
+ const heat=light(button,width);
+ play.style.setProperty('--gold','rgb(255,'+Math.round(180+35*heat)+','+Math.round(50+62*heat)+')');
+ play.style.setProperty('--halo','rgba(255,179,61,'+(.18+.60*heat)+')')
+}
+function goldenShore(){
+ const {H,x,y,s,sun}=beacon;
+ c.drawImage(printSky,0,0,w,h);
+ waves(H,x,s,sun,t*PI/8);breakwater(H,x,s);
+ sweep();
+ c.save();c.globalCompositeOperation='screen';
+ haze(x,y,s*130,s*130,[[0,'#fffcab'],[.17,'#ffb03397'],[.46,'#ff803042'],[1,'#ef5c1e00']]);
+ c.restore();
+ // A continuous blue wash across the type side of the print.
+ if(m){
+  const shade=c.createLinearGradient(0,0,0,h);
+  shade.addColorStop(0,'#06213a55');shade.addColorStop(.25,'#06213a95');
+  shade.addColorStop(.36,'#08233ab8');shade.addColorStop(.455,'#10253bb3');
+  shade.addColorStop(.59,'#17213b00');
+  rect(shade,0,0,w,h);
+ }else{
+  const shade=c.createLinearGradient(0,0,w,0);
+  const edge=Math.max(.304,Math.min(.39,.08+230/w));
+  shade.addColorStop(0,'#082438c9');shade.addColorStop(edge,'#0a263db5');
+  shade.addColorStop(.54,'#1129430d');shade.addColorStop(.67,'#202b4300');
+  rect(shade,0,0,w,h)
+ }
+}
+function lanternLight(){
+ const {x,y,s}=beacon,pulse=.5+.5*cos(t*PI/8);
+ const R=s*(65+pulse*11);
+ haze(x,y,R,R,[[0,'#fffffa'],[.075,'#fffedc'],[.15,'#ffeb87fb'],[.29,'#ffae37cf'],[.56,'#ff762447'],[1,'#f4672000']]);
+ haze(x,y,R*1.66,5*s,[[0,'#ffffed'],[.23,'#fff4baa3'],[1,'#ffb84e00']]);
+ oval('#fffff5',x,y,7.6*s,8.7*s);
+ spark(x,y,15*s,'#ffffed');
+ // Follow the lower margin of the print, keeping the glints above the lettering.
+ const {imprint,replay}=beacon;
+ const tilt=(replay-imprint)*.8/w,fall=m?44:h*.104;
+ c.save();c.transform(1,tilt,0,1,0,-tilt*w*.34);
+ const foot=c.createLinearGradient(0,imprint-fall,0,h);
+ foot.addColorStop(0,'#06172b00');
+ foot.addColorStop(fall/(h-imprint+fall),'#061d32bc');foot.addColorStop(1,'#05182bea');
+ rect(foot,0,imprint-fall,w,h);c.restore()
+}
+
 function deep(){
  rect(grad(0,h,'#6cdec3','#0b898c','#07415b','#04172c'),0,0,w,h)
  for(let j=0;j<12;j++){let x=w*rand(),b=w*rand()*.12;poly('#bdffcb29',x,0,x+b,0,x+b-h*.32,h,x-h*.4,h)}
@@ -880,7 +1235,7 @@ function glow(x,y,r,tint){
  let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,tint);g.addColorStop(1,'rgba(255,157,67,0)');oval(g,x,y,r)
 }
 function pigment(){
- const key=w+'x'+h;if(key===paintKey)return;
+ const key=w+'x'+h+(route==='home'?'sunset':'');if(key===paintKey)return;
  const old=seed;seed=2829;paintKey=key;
  function layer(night){
  let tile=document.createElement('canvas');let scale=Math.min(1.35,devicePixelRatio,1950/w);tile.width=Math.ceil(w*scale);tile.height=Math.ceil(h*scale);
@@ -900,8 +1255,15 @@ function pigment(){
  }}
  return tile}
  nightLayer=layer(true);brushLayer=layer(false);seed=old
+ // Keep the original opening fade and star trail over a thinner dusk glaze at home.
+ if(route==='home'){
+  const glaze=nightLayer.getContext('2d');
+  glaze.globalCompositeOperation='destination-in';
+  glaze.fillStyle='rgba(0,0,0,.34)';glaze.fillRect(0,0,w+1,h+1)
+ }
 }
 function lantern(){
+ if(route==='home')return [beacon.x,beacon.y];
  let S=Math.min(w/870,h/660)*(m?1.46:1);
  return [w*(m?.73:.765),h*(m?.724:.59)+4-169*S]
 }
@@ -954,32 +1316,40 @@ function replayStar(){
 function draw(){
  seed=503
  if(route==='games'){if(!creekReady){seed=creekSeed;creek();seed=503;creekReady=true}landscape();return}
+ if(route==='home')goldenShore();else{
  let H=h*(v===1?(m?.335:.48):(m?.724:.59)),X=w*(v?.51:.67);
  if(route==='log')X=logSun.x;
  if(v==2)deep();else{sky(H,X);water(H,X);if(!v)shore(H,X);else rect(grad(H-40,H+90,'#0d384000','#07303b99'),0,H-40,w,130)}
+ }
  for(let r of rings){let a=t-r.t;if(a>2)continue;c.strokeStyle='rgba(255,248,184,'+(.8-a*.4)+')';for(let j=1;j<=3;j++){c.beginPath();c.ellipse(r.x,r.y,8+a*49+j*12,(8+a*49+j*12)*(v==2?1:.24),0,0,2*PI);c.stroke()}}
  if(!v&&c.canvas===cv)starlight();
+ if(route==='home'){lanternLight();return}
  landscape();rect(grad(h*.77,h,'#09253200','#061e2fee'),0,h*.77,w,h*.23)
 }
 function size(){
- w=cv.clientWidth;h=cv.clientHeight;m=w<=760;
+ w=cv.clientWidth;h=cv.clientHeight;m=route==='home'?matchMedia('(max-width:760px)').matches:w<=760;
  if(route==='log')logSun=frameLogSun();
- let d=Math.min(1.6,devicePixelRatio);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);draw()
+ let d=Math.min(1.6,devicePixelRatio);cv.width=w*d;cv.height=h*d;c.setTransform(d,0,0,d,0,0);if(route==='home')setShore();draw()
 }
-function change(n){v=(v+n+3)%3;document.body.dataset.v=v;$('#caption').textContent=['Greetings from Lake Michigan','Chicago  /  Game designer & surfer','Below Lake Michigan  /  Chicago'][v];if(v===0){const cap=$('#caption'),words=cap.textContent.split(' Lake '),mark=document.createElement('span'),salute=document.createElement('span'),lake=document.createElement('span');mark.style.cssText='display:inline-block;vertical-align:bottom;transform:rotate(-5deg);transform-origin:left bottom;font-size:clamp(19px,min(5.65vw,4.1dvh),40px);text-transform:none;letter-spacing:normal;line-height:1;color:#fff2d4;text-shadow:0 2px #092e36,0 0 5px #092e36';salute.style.cssText='display:flex;align-items:center;gap:.42em;font:italic bold 1.09em/1.08 Georgia,serif;letter-spacing:-.045em;color:#ffe0a1;margin-bottom:.15em';salute.textContent=words[0];salute.insertAdjacentHTML('beforeend','<svg aria-hidden="true" viewBox="0 0 70 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" style="width:2.25em;height:.62em;flex:1;filter:drop-shadow(0 2px 0 #092e36)"><path d="M2 5Q10 -1 18 5T34 5T50 5T66 5M2 13Q10 7 18 13T34 13T50 13T66 13"/></svg>');lake.style.cssText='display:block;font:900 1em/1.05 Arial Black,Arial,sans-serif;letter-spacing:.095em;text-transform:uppercase;white-space:nowrap';lake.textContent='Lake '+words[1];mark.append(salute,' ',lake);cap.replaceChildren(mark)}$('#place').textContent='0'+(v+1)+' / '+['The shore','The swell','The deep'][v];$('#hint').textContent=['Tap the lake','Move up or down to shape the swell','Move to guide the school'][v];rings=[];if(n){opening=9;sparkStart=t-9;landed=3}size()}
-$('#next').onclick=()=>change(1);$('#prev').onclick=()=>change(-1)
-function motion(){document.body.classList.toggle('paused',paused);$('#pause').textContent=paused?'▷':'Ⅱ';$('#pause').ariaLabel=paused?'Resume motion':'Pause motion'}
-$('#pause').onclick=()=>{paused=!paused;motion();if(paused&&fade){fade.remove();fade=null}}
+function motion(){
+ document.body.classList.toggle('paused',paused);
+ $('#pause span').textContent=paused?'Play motion':'Pause motion';
+ if(paused&&fade){fade.remove();fade=null}
+}
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+reducedMotion.addEventListener('change',e=>{
+ paused=e.matches;motion();
+ if(paused&&route==='home'){opening=9;landed=3;sparkStart=t-9;rings=[];draw()}
+});
+$('#pause').onclick=()=>{paused=!paused;motion()}
 cv.onclick=()=>{if(route!=='home')location.hash='home'};
 cv.onpointermove=e=>{if(paused||route!=='home')return;px=e.offsetX/w;py=e.offsetY/h;if(e.buttons&&(!rings.length||t-rings.at(-1).t>.12))cv.onpointerdown(e)}
 cv.onpointerdown=e=>{if(paused||route!=='home')return;px=e.offsetX/w;py=e.offsetY/h;rings.push({x:e.offsetX,y:e.offsetY,t});rings=rings.slice(-9)}
 let last=0;function loop(n){if(n-last>32){if(!paused&&route!=='games'&&$('#top').getBoundingClientRect().bottom>0){t+=Math.min(.07,(n-last)/1000);advanceStar();draw()}last=n}requestAnimationFrame(loop)}
-addEventListener('resize',size);motion();$('#skipstar').onclick=replayStar;requestAnimationFrame(loop)
-
 
 
 for(let el of document.querySelectorAll('h1,h2,h3')){
- if(el.id==='logTitle')continue;
+ if(el.id==='logTitle'||el.tagName==='H1')continue;
  let label=el.textContent;el.setAttribute('aria-label',label)
  el.innerHTML=label.split(' ').map((word,j)=>'<span aria-hidden="true" class="word '+(j?'second':'')+'">'+[...word].map(ch=>'<i>'+ch+'</i>').join('')+'</span>').join(' ')
  let chars=[...el.querySelectorAll('i')],lastHit=-1;
@@ -1232,9 +1602,9 @@ function wipe(){
 }
 function dismissPopups(){if($('#lightbox').open)$('#lightbox').close()}
 function destination(page){
- $('.brand span').textContent=page==='home'?'Rogers Park, Chicago':'Ted Brady';
+ $('.brand span').textContent='Ted Brady';
  if(ready||page!=='home'){
- let to=page==='home'?(enteredFrom&&enteredFrom.isConnected?enteredFrom:$('.brand')):$('#'+page+' h2');
+ let to=page==='home'?(enteredFrom&&enteredFrom.isConnected?enteredFrom:$('#pause')):$('#'+page+' h2');
  if(page!=='home')to.tabIndex=-1;
  to.focus({preventScroll:true})
  }
@@ -1247,7 +1617,7 @@ function go(){
  dismissPopups();wipe();
  let key=location.hash.slice(1).toLowerCase();
  if(key==='lake-log')key='log';let page=['games','film','log','instagram','about','studio'].includes(key)?key:'home';
- if(route==='home')homeView=v;
+
  route=page;
  document.body.dataset.page=page;document.body.classList.toggle('inside',page!=='home');
  for(let el of document.querySelectorAll('main section')){
@@ -1259,9 +1629,10 @@ function go(){
   shelfEdges()
  }
  for(let a of document.querySelectorAll('nav a')){if(a.hash==='#'+(page==='log'?'lake-log':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
- v=page==='home'?homeView:page==='log'?1:page==='instagram'?2:0;
+ v=page==='log'?1:page==='instagram'?2:0;
+ document.body.dataset.v=v;
  if(page!=='home'){opening=8;landed=3;sparkStart=t-8}
- change(0);
+ rings=[];size();
  document.title=page==='home'?'Ted Brady · Lake Michigan':({games:'Games',film:'Between swells',log:'Lake log',instagram:'Instagram',about:'About',studio:'Photo studio'})[page]+' · Ted Brady'
  if(page==='film'){openFilm();if(getRoll().length&&$('.tray').classList.contains('closed'))$('#later').click()}
  if(page==='log'){logList.scrollTop=0;fitLog()}
@@ -1303,7 +1674,7 @@ function launch(){
  if(e.key==='Escape'&&route!=='home'){location.hash='home'}
  if(e.target.closest('input,button,.binding'))return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){let step=e.key==='ArrowRight'?1:-1;
- if(route==='home')change(step);if(route==='film')$(step>0?'#later':'#earlier').click()}
+ if(route==='film')$(step>0?'#later':'#earlier').click()}
  });
  go()
 }
@@ -1337,5 +1708,6 @@ function editor(){
  let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='Ted-Brady-Lake.html';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000)
  }
 }
-launch();
+$('#skipstar').onclick=replayStar;
+addEventListener('resize',size);motion();launch();requestAnimationFrame(loop);
 </script></body></html>
