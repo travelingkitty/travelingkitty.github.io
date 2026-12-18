@@ -1252,18 +1252,111 @@ function tree(x,y,s,col){
  for(let j=0;j<6;j++){let a=11+5*j,b=-137+18*j;poly(col,0,b,-a,b+39,-a*.3,b+33,0,b+39,a,b+35)}
  c.restore()
 }
-function tower(x,y,s){
- c.save();c.translate(x,y);c.scale(s,s)
- poly('#7b3b2d',-31,0,-17,-148,17,-148,31,0)
- poly('#f5522d',-10,0,-6,-148,17,-148,31,0)
- poly('#ff9c47',18,0,10,-148,17,-148,31,0)
- poly('#ecd29a',-25,-57,-21,-101,21,-101,25,-57)
- poly('#aa8064',-25,-57,-21,-101,-7,-101,-9,-57)
- for(let j of [-122,-83,-42])rect('#19323a',0,j,6,12)
- rect('#24353a',-25,-155,50,10);rect('#1b3540',-15,-182,30,29);rect('#ffb82e',-10,-178,20,19);rect('#fffbc2',0,-178,9,19)
- poly('#792f23',-21,-181,0,-198,21,-181);poly('#ff6633',-5,-181,0,-198,21,-181);rect('#263937',-1,-212,2,16)
- for(let i=-24;i<=24;i+=8)rect('#19363b',i,-166,1.6,13);rect('#19363b',-25,-166,50,2)
- c.restore()
+// Pratt Pier, seen from the water. The origin is the lamp, the deck is at 169.
+function prattLight(){
+ const plum='#281c42',iron='#1a1834',rose='#be7297',rim='#ffbf91';
+ function bar(x,y,X,Y,width,ink){
+  c.strokeStyle=ink;c.lineWidth=width;c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.stroke()
+ }
+ function hatch(points,top,bottom,pitch,ink){
+  c.save();c.beginPath();
+  for(let i=0;i<points.length;i+=2)c.lineTo(points[i],points[i+1]);
+  c.closePath();c.clip();c.beginPath();
+  for(let a=-94;a<95;a+=pitch){
+   c.moveTo(a,top);c.lineTo(a+(bottom-top)*.76,bottom);
+   c.moveTo(a,top);c.lineTo(a-(bottom-top)*.76,bottom)
+  }
+  c.strokeStyle=ink;c.lineWidth=.69;c.stroke();c.restore()
+ }
+ // The four irons splay to the cage corners, then run straight down inside the fence.
+ function leg(a,b,r,face,light){
+  poly(iron,a-r*.76,12,a+r*.76,12,b+r,90,b+r,150,b-r,150,b-r,90);
+  poly(face,a-r*.76,12,a+r*.23,12,b+r*.23,90,b+r*.23,150,b-r,150,b-r,90);
+  bar(a-r*.76,14,b-r,90,.85,light);
+  bar(b-r,90,b-r,148,.85,light)
+ }
+ leg(-7.4,-17,2,'#764162',rose);leg(13,28.5,2.2,'#512d57',rose);
+ // The ladder recedes slightly toward the left under the gallery.
+ for(let j=0;j<8;j++){
+  const a=-4.25+j*.38;
+  bar(a,21+j*8.2,a+7.6,21+j*8.2,1.22,plum)
+ }
+ for(let a of [-4.6,3])bar(a,14,a+3.3,84,1.38,iron);
+ leg(-13,-28.5,3.15,'#955073',rim);leg(7.4,17,3.15,'#55305f','#f29187');
+ poly(iron,-15,13,15,13,12,19,7,19,6,17,-10,17,-14,20);
+ // Round platform and open hoop, with a squat lantern between the rails.
+ rect(iron,-15.8,8,31.6,5);oval(iron,0,13,15.8,2.8);
+ oval('#724364',0,8,15.8,2.6);
+ rect(plum,-6,2,12,6);oval(iron,0,6.6,8,1.7);
+ poly(iron,-6,4,-6,-4,-3,-7,3,-7,6,-4,6,4);
+ rect('#ffcd5c',-4,-4,8,7);rect(iron,-6.4,-5.7,12.8,1.6);
+ for(let side of [-1,1]){
+  bar(side*12,-12.6,side*12,6.4,1.1,'#522d4b');
+  bar(side*15.5,-11,side*15.5,8,1.65,iron);
+  bar(side*8.7,-8.85,side*8.7,10.15,1.55,iron)
+ }
+ for(let Y of [-11,8]){
+  c.beginPath();c.ellipse(0,Y,15.5,2.6,0,0,2*PI);
+  c.strokeStyle=iron;c.lineWidth=1.7;c.stroke()
+ }
+ bar(-15.5,-11,-15.5,8,.7,rim);
+ // Cabinet, with a narrow return in shade inside the square fence.
+ poly('#663d70',-21,148,-21,100,7,101,15,99,15,148);
+ poly('#9f6087',-21,100,7,101,7,148,-21,148);
+ poly('#c37a96',-21,100,6,101,-15,105,-17,141,-21,148);
+ poly('#452650',7,101,15,99,15,148,7,148);
+ poly(plum,-23,98,7,99,16,97,16,101,7,103,-23,101);
+ rect('#5b335d',-7,103,1,44);rect(plum,-5,126,1.8,5);
+ const front=[-31,91,17,92,17,151,-31,150],side=[17,92,31,89,31,149,17,151];
+ poly('#47255232',...front);poly('#2819428a',...side);
+ hatch(front,91,151,5.4,'#251436a6');hatch(side,89,151,4.4,'#221a36cf');
+ for(const a of [-31,17,31]){
+  bar(a,90,a,150,2.65,plum);bar(a-1,91,a-1,149,.85,a===-31?rim:rose)
+ }
+ bar(-31,119,17,120,1.6,plum);bar(17,120,31,117,1.6,iron);
+ // Two weathered, unlettered plates.
+ for(let a of [-18,-2]){
+  rect(plum,a+.7,108,11,12);rect('#ffddac',a,107,11,11.7);
+  rect(a< -10?'#43517c':'#243951',a+.45,107.5,10.1,7.6);
+  poly('#ffeec393',a,107,a+9,107,a+5,108.5,a+4,111,a+1,110);
+  oval('#a85559',a+7.8,116.8,1.2)
+ }
+ // Out-turned expanded metal collar. The lower seam wraps around the corner.
+ poly(iron,-26,80,23,80,26,84,12,87,-25,85);
+ bar(-24,80,12,81,1.45,rim);
+ const lip=[-41,75,23,77,17,92,-31,91],end=[23,77,41,73,31,89,17,92];
+ poly('#693c6175',...lip);poly('#321d4c9c',...end);
+ hatch(lip,75,92,4.1,'#2a193bd6');hatch(end,73,92,3.6,'#1d1635d9');
+ for(const [a,b,d,e] of [[-41,75,-31,91],[-19,76,-16,91],[2,76,2,92],[23,77,17,92],[41,73,31,89]])
+  bar(a,b,d,e,2,plum);
+ bar(-41,75,23,77,1.3,plum);bar(23,77,41,73,1.4,plum);
+ bar(-40,74.4,22,76.4,.75,rim);
+ bar(-32,91,17,92,3.3,plum);bar(17,92,32,89,3.3,iron);
+ bar(-31,90,16,91,.8,rose);
+ // Pale sloping plinth. Place each painted mark separately, as on the pier.
+ poly('#734881',-42,169,-34,149,34,148,42,168,26,170);
+ poly('#f0ceef',-42,169,-34,149,20,150,26,170);
+ poly('#ffd6bc',-42,169,-34,149,20,150,-33,151,-40,168);
+ poly('#985e9d',20,150,34,148,36,153,23,160);
+ poly('#ffe6c9',-34,149,-30,147,31,147,34,148,20,151);
+ bar(-31,148,17,149.5,1.6,plum);
+ oval('#543264',-30.5,157.6,3.1,3.4);
+ oval('#efc8e0',-31,157.1,1.15,1.35);
+ const violet='#411957';
+ function diamond(a,b,r,ink){
+  c.save();c.translate(a,b);c.scale(r,r);
+  poly(ink,0,-1.17,.34,-.35,1,0,.35,.34,0,1.19,-.35,.35,-1,0,-.34,-.35);
+  c.restore()
+ }
+ diamond(-21.8,156.8,4.9,violet);
+ diamond(-12.2,161.5,6,violet);
+ diamond(-2.2,157.5,5.25,'#56236e');
+ diamond(7.8,161.8,6,violet);
+ diamond(17.2,157.2,4.8,violet);
+ for(let j=0;j<4;j++){
+  const a=4.3*cos(j*PI/4),b=5.5*sin(j*PI/4);
+  bar(31-a,159-b,31+a,159+b,1.55,'#281538')
+ }
 }
 // Frame the light in the exposed sky. Measure the paper only on entry or resize.
 let logSun;
@@ -1337,11 +1430,10 @@ function water(H,X){
  c.restore()}
 }
 function shore(H,X){
- for(let i=0;i<28;i++){let x=w*(.84+rand()*.2);tree(x,H+8,(x/w-.8)*4*rand()+.25,'#344d43')}
- let a=m?.73:.765,s=Math.min(w/870,h/660)*(m?1.46:1)
- tower(w*a,H+4,s)
- for(let i=0;i<42;i++)rock(w*(.665+rand()*.39),H+10+i*.8,(.3+rand()*.67)*s,i%4)
- for(let i=0;i<45;i++)rock(w*(.69+rand()*.46),h*(.87+i*.005),(.5+rand()*1.8)*s,i%5===1)
+ const [x,y]=lantern();
+ prattPier(x,y,Math.min(w/870,h/660)*(m?1.46:1));
+ // Preserve the seed for the existing foreground leaves and sky flecks.
+ for(let i=0;i<28*2+(42+45)*3;i++)rand()
  for(let j=0;j<3;j++){
  let x=w*[.62,.68,.9][j]+px*24,b=w*[.045,.012,.072][j]
  poly('#ffdd7850',x,0,x+b,0,x+b-h*.344,h,x-h*.344,h)}
@@ -1427,13 +1519,25 @@ function sunset(H,x,y,s,sun){
  pigment()
 }
 function setShore(){
- const H=h*(m?.754:.644),x=w*(m?.79:.805),s=Math.min(h*(m?.00128:.00203),w*(m?.00342:.00185));
- const y=H-165*s,sun=w*(m?.513:.566);
+ const H=h*(m?.754:.644),s=Math.min(h*(m?.00128:.00203),w*(m?.00342:.00185));
+ const skyX=w*(m?.79:.805),skyY=H-165*s,sun=w*(m?.513:.566);
  const title=$('.intro h1'),play=$('.intro .cta');
  title.style.scale='';
  const available=Math.min(w*(m?.853:.592),h*(m?.502:1.03));
  title.style.scale=Math.min(1.13,available/Math.max(1,title.offsetWidth))+' 1';
  const box=title.getBoundingClientRect(),frame=cv.getBoundingClientRect(),ticket=play.getBoundingClientRect();
+ const imprint=$('.bearing').offsetTop;
+ let x=skyX,y=skyY,pierScale=s;
+ if(m){
+  // Fit the flared collar beside the ticket and the pilings above the imprint.
+  const edge=ticket.right-frame.left;
+  x=Math.max(skyX,(edge+w)/2-1);
+  const room=Math.max(s,(imprint-5-h*.45)/193);
+  pierScale=Math.max(.1,Math.min(1.48*s,(x-edge-7)/42,(w-x-9)/42,room));
+  // On short screens keep the foot of the sheet piling below the horizon.
+  const deck=Math.max(H-17*pierScale,Math.min(H+9*s,imprint-5-24*pierScale));
+  y=deck-169*pierScale
+ }
  // Bearings measured from the leftward horizontal, positive above the lantern.
  function aim(box,f){
   const dx=x-(box.left-frame.left+box.width*f);
@@ -1441,13 +1545,13 @@ function setShore(){
   return Math.atan2(dy,dx)
  }
  const heading=aim(box,.50),button=aim(ticket,.50);
- beacon={H,x,y,s,sun,title,play,heading,button,first:aim(box,.18),last:aim(box,.69),
-  imprint:$('.bearing').offsetTop,replay:$('#skipstar').offsetTop+14,
+ beacon={H,x,y,s,pierScale,sun,title,play,heading,button,first:aim(box,.18),last:aim(box,.69),
+  imprint,replay:$('#skipstar').offsetTop+14,
   high:Math.max(heading,aim(box,.68))+(m?.13:.16),low:button-(m?.17:.10),
   reach:Math.max(w*.96,Math.hypot(x,y-box.top+frame.top)*1.17)};
  printSky=document.createElement('canvas');printSky.width=cv.width;printSky.height=cv.height;
  const main=c;c=printSky.getContext('2d');c.setTransform(main.getTransform());seed=488;
- sunset(H,x,y,s,sun);c=main;
+ sunset(H,skyX,skyY,s,sun);c=main;
  beacon.beam=makeBeam();
 }
 function waves(H,x,s,sun,phase){
@@ -1479,50 +1583,79 @@ function waves(H,x,s,sun,phase){
  }
  c.globalAlpha=1;
 }
-function breakwater(H,x,s){
- for(let j=0;j<30;j++){
-  let f=rand(),a=(m?.894:.866)+f*.155;
-  tree(w*a,H+3,(.07+f*(.22+rand()*.5))*s,'#102e3b')
+function prattPier(x,y,s){
+ c.save();c.translate(x,y);c.scale(s,s);
+ const phone=m&&route==='home';
+ const right=(w-x)/s+5,left=-Math.min(115,(x-w*(phone ? .515 : .596))/s);
+ // Low shore beyond the landward end. Keep open sky behind the steel.
+ const beach=40,edge=right-beach;
+ if(edge>0){
+  for(const [f,b,d] of [[.4,22,13],[.65,18,18],[.87,28,15]]){
+   const a=beach+edge*f;
+   rect('#68475b',a,165-d,b,d);
+   rect('#d48a70',a,165-d,b*.3,d);rect('#694158',a+2,163-d,7,3);
+   for(let k=0;k<3;k++)for(let j=0;j<2;j++)
+    rect('#ffbf7e',a+b*.4+4*k,168-d+j*4,2,1.6)
+  }
+  for(let j=0;j<15;j++){
+   const f=j/14,a=beach+f*edge,r=(4+f*6)*(1+.36*sin(7*j));
+   if(f>.58&&f<.79)continue;
+   oval('#75465a',a,163-r*.83,r,r*.85);
+   oval('#233449',a+r*.2,164-r*.65,r,r*.96);
+   oval('#213346',a-r*.59,164-r*.67,r*.57,r*.58);
+   oval('#14283b',a,165,r*1.5,r*.72)
+  }
+  poly('#edaa69',32,166,beach+edge*.39,161,right,158,right,167)
  }
- c.save();c.translate(x,H+4*s);c.scale(s,s);
- // Tapered masonry. Warm western edge, cool shadow to the right.
- poly('#542d38',-32,0,-17,-148,17,-148,32,0);
- poly('#b13f32',-29,0,-15,-148,9,-148,15,0);
- poly('#ec7541',-29,0,-15,-148,-8,-148,-15,0);
- poly('#ffcf7b',-31,0,-17,-148,-14,-148,-28,0);
- poly('#ffe3a8',-26,-55,-22,-102,22,-102,26,-55);
- poly('#9d7762',13,-55,10,-102,22,-102,26,-55);
- poly('#fff3c4',-26,-55,-22,-102,-10,-102,-13,-55);
- for(let j=-4;j>-144;j-=5)rect('#462c3536',-16-j*.058,j,25-j*.032,.65);
- for(let j of [-119,-79,-38]){
-  rect('#ffd68b',-5,j-7,7,14);rect('#132839',-4,j-7,7,14);
-  rect('#1c2e39',-6,j+6,11,2);rect('#ffc367',-2,j-6,1.2,7)
- }
- rect('#10263b',-6,-21,15,21);oval('#10263b',1.5,-20,7.5,6);
- rect('#dfa15b',-4,-18,2,17);
- poly('#432736',-17,-128,-23,-146,23,-146,16,-137);
- rect('#0d2434',-26,-155,52,10);rect('#dda461',-26,-154,41,1.5);
- rect('#142b3b',-16,-183,32,29);rect('#ffaf42',-12,-180,24,21);
- for(let i=-24;i<=24;i+=8)rect('#102638',i-.8,-164,1.6,12);
- rect('#122333',-25,-165,50,2);rect('#ffca7c',-25,-165,26,.7);
- rect('#152536',-1,-214,2,17);oval('#162838',0,-211,2.2);
- poly('#412c35',-22,-182,-4,-199,4,-199,22,-182);
- poly('#bf4a33',-22,-182,-4,-199,2,-199,10,-182);
- poly('#ffb663',-22,-182,-4,-199,-2,-199,-13,-182);
- rect('#102738',-22,-184,44,3);rect('#ffd279',-21,-181,26,1.4);
- c.restore();
- // Interlocked stone shelves, low enough to leave the tower silhouette intact.
- const L=Math.min(w*.2,108*s);
- for(let j=0;j<3;j++){
-  let a=x-L+j*L*.17;
-  while(a<w){
-   let b=L*(.24+rand()*.66),d=s*(4+rand()*8),y=H+s*(4+j*7)+rand()*4;
-   poly('#0d2b3c',a,y,a+b*.28,y-d,a+b*.8,y-d*.75,a+b,y,a+b*.92,y+d,a+b*.13,y+d*.93);
-   poly(j===0?'#d98450':'#905958',a,y,a+b*.28,y-d,a+b*.8,y-d*.75,a+b*.54,y+d*.3,a+b*.2,y+d*.52);
-   poly(j===0?'#ffda89':'#eaa361',a,y,a+b*.28,y-d,a+b*.8,y-d*.75,a+b*.32,y-d*.55);
-   a+=b*.86
+ // Broken bands of reflected rust and lilac, open in the middle for the light.
+ const phase=t*PI/8;
+ for(let i=0;i<13;i++){
+  const b=188+i*3.4,gap=4+i*1.95;
+  const drift=sin(phase+i*5)*i*.8+sin(phase+3*i)*4-i*.52;
+  c.globalAlpha=(1-i/13)*.86;
+  for(let u=left+4+8*sin(i*7);u<right+18;u+=15){
+   if(Math.abs(u+9)<gap)continue;
+   const ink=i%3===0?'#151a36':Math.abs(u+9)<37?'#92587f':cos(u+i)>.45?'#b7674c':'#30283e';
+   strokeLake(ink,u+drift,b,21+5*sin(u),sin(i+phase)*3,5.8,-1)
   }
  }
+ c.globalAlpha=1;
+ poly('#10223cba',left+4,187,right,184,right,195,left+21,193,left-9,191);
+ // Folded steel piling, a dark wet tide line and the projecting cap of concrete.
+ const rust=grad(174,190,'#36243b','#995144','#592f3a','#112137');
+ rect(rust,left+4,173,right-left,17);
+ for(let a=left+4,j=0;a<right;a+=9,j++){
+  const d=1.4*sin(2*j);
+  poly('#201c34',a,174,a+3,175,a+3,190+d,a,191+d);
+  poly(j%3?'#db8256':'#ab5a47',a+3,177+d,a+5,176,a+4,187+d,a+3,190);
+  poly('#54283a',a+7,175,a+9,176,a+9,190,a+7,187+d)
+ }
+ poly('#241e34',left,169,right,166,right,176,left,178);
+ poly('#9f5b54',left,169,left+13,170,left+13,177,left,178);
+ poly('#f3ae77',left,169,left+13,165,right,164,right,168,left+13,171);
+ poly('#ffe09a',left,169,left+13,165,18,165,left+13,171);
+ poly('#75405e',-34,169,30,166,right,165,right,168,21,171);
+ // Cable runs stop short of the painted face.
+ function railing(start,finish){
+  const count=Math.max(1,Math.round((finish-start)/24)),step=(finish-start)/count;
+  for(let i=0;i<=count;i++){
+   const a=start+i*step,b=168-3*(a-left)/(right-left);
+   rect('#201b33',a-1.1,b-19,2.2,20);rect('#bd715d',a-1.25,b-19,.65,17);
+   if(i===count)break;
+   for(let level of [16,7]){
+    c.beginPath();c.moveTo(a,b-level);
+    c.quadraticCurveTo(a+step*.48,b-level+2.25,a+step,b-level-3*step/(right-left));
+    c.lineWidth=.96;c.strokeStyle='#251e38';c.stroke()
+   }
+  }
+ }
+ railing(left+9,-30);railing(31,right+5);
+ prattLight();
+ for(let i=0;i<7;i++){
+  const a=left+i*13.7+5*sin(i+phase);
+  strokeLake(i%2?'#ffda96':'#96d3bc',a-8,191+3*sin(i*7+phase),14+i,-1,1.4)
+ }
+ c.restore()
 }
 // Paint a feathered angular profile once, then rotate this light on the glass.
 function makeBeam(){
@@ -1564,11 +1697,13 @@ function sweep(){
 function goldenShore(){
  const {H,x,y,s,sun}=beacon;
  c.drawImage(printSky,0,0,w,h);
- waves(H,x,s,sun,t*PI/8);breakwater(H,x,s);
- sweep();
+ waves(H,x,s,sun,t*PI/8);
+ // Let the sky carry the broad bloom behind the open metalwork.
  c.save();c.globalCompositeOperation='screen';
  haze(x,y,s*130,s*130,[[0,'#fffcab'],[.17,'#ffb03397'],[.46,'#ff803042'],[1,'#ef5c1e00']]);
  c.restore();
+ prattPier(x,y,beacon.pierScale);
+ sweep();
  // A continuous blue wash across the type side of the print.
  if(m){
   const shade=c.createLinearGradient(0,0,0,h);
@@ -1587,10 +1722,10 @@ function goldenShore(){
 function lanternLight(){
  const {x,y,s}=beacon,pulse=.5+.5*cos(t*PI/8);
  const R=s*(65+pulse*11);
- haze(x,y,R,R,[[0,'#fffffa'],[.075,'#fffedc'],[.15,'#ffeb87fb'],[.29,'#ffae37cf'],[.56,'#ff762447'],[1,'#f4672000']]);
- haze(x,y,R*1.66,5*s,[[0,'#ffffed'],[.23,'#fff4baa3'],[1,'#ffb84e00']]);
- oval('#fffff5',x,y,7.6*s,8.7*s);
- spark(x,y,15*s,'#ffffed');
+ haze(x,y,R,R,[[0,'#fffffa'],[.047,'#fffedc'],[.079,'#ffeb87fa'],[.14,'#ffb13696'],[.29,'#ff982856'],[.56,'#ff76243f'],[1,'#f4672000']]);
+ haze(x,y,R*1.66,4*s,[[0,'#ffffed'],[.23,'#fff4baa3'],[1,'#ffb84e00']]);
+ oval('#fffff5',x,y,4.4*s,4.7*s);
+ spark(x,y,13.5*s,'#ffffed');
  // Follow the lower margin of the print, keeping the glints above the lettering.
  const {imprint,replay}=beacon;
  const tilt=(replay-imprint)*.8/w,fall=m?44:h*.104;
